@@ -4,328 +4,450 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TAN ZEYINGZI — Portfolio</title>
-  <meta name="description" content="Portfolio of Tan Zeyingzi — multimedia artist working with textile, performance, sound, digital art and film." />
+  <meta name="description" content="Portfolio of Tan Zeyingzi — multimedia artist · sound · performance · textile · digital art · film" />
   <style>
     :root {
-      --bg-deep: #05070f;
-      --silver: #c8cdd6;
-      --silver-bright: #e8ecf2;
-      --silver-dim: #8a93a3;
-      --text: #d0d5df;
-      --text-muted: #6b7385;
-      --line: rgba(200, 205, 214, 0.12);
-      --font-sans: "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
-      --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+      --bg: #03050c;
+      --silver: #c5ccd8;
+      --silver-bright: #eef2f8;
+      --silver-dim: #7a8496;
+      --metal: #a8b4c4;
+      --text: #d4dae6;
+      --muted: #5c6678;
+      --line: rgba(180, 190, 210, 0.1);
+      --font: "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
     }
-
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html { font-size: 16px; scroll-behavior: smooth; }
-
+    html { font-size: 16px; }
     body {
-      font-family: var(--font-sans);
-      background: var(--bg-deep);
+      font-family: var(--font);
+      background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.55;
       min-height: 100vh;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
-
     body::before {
       content: "";
       position: fixed;
       inset: 0;
       background:
-        radial-gradient(ellipse 120% 80% at 20% 10%, rgba(20, 35, 70, 0.35) 0%, transparent 50%),
-        radial-gradient(ellipse 100% 60% at 80% 80%, rgba(15, 25, 55, 0.25) 0%, transparent 45%),
-        linear-gradient(180deg, #05070f 0%, #080c18 40%, #05070f 100%);
+        radial-gradient(ellipse 90% 70% at 15% 0%, rgba(30, 45, 80, 0.28) 0%, transparent 55%),
+        radial-gradient(ellipse 70% 50% at 90% 100%, rgba(20, 30, 60, 0.2) 0%, transparent 50%),
+        linear-gradient(180deg, #03050c 0%, #060a14 50%, #03050c 100%);
       z-index: -2;
-      animation: breathe 18s ease-in-out infinite alternate;
       pointer-events: none;
     }
-
-    @keyframes breathe {
-      0% { opacity: 0.85; }
-      100% { opacity: 1; }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      opacity: 0.35;
+      z-index: -1;
+      pointer-events: none;
+      mix-blend-mode: overlay;
     }
-
     .topbar {
       position: fixed;
       top: 0; left: 0; right: 0;
-      z-index: 100;
+      z-index: 200;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 1.4rem 2.5rem;
-      background: linear-gradient(to bottom, rgba(5, 7, 15, 0.92), rgba(5, 7, 15, 0));
-      backdrop-filter: blur(4px);
+      padding: 1.25rem 2rem;
+      background: linear-gradient(to bottom, rgba(3,5,12,0.95), rgba(3,5,12,0));
+      backdrop-filter: blur(6px);
     }
-
     .logo {
-      font-size: 0.95rem;
-      font-weight: 500;
-      letter-spacing: 0.18em;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.28em;
       text-transform: uppercase;
       color: var(--silver-bright);
       text-decoration: none;
-      transition: color 0.3s var(--ease);
+      transition: color 0.25s;
     }
     .logo:hover { color: #fff; }
-    .logo span { font-weight: 300; letter-spacing: 0.08em; margin-left: 0.4em; opacity: 0.7; }
-
-    .nav-main { display: flex; gap: 2.2rem; list-style: none; }
+    .logo span { font-weight: 300; letter-spacing: 0.12em; margin-left: 0.5em; opacity: 0.55; }
+    .nav-main { display: flex; gap: 2rem; list-style: none; }
     .nav-main a {
-      font-size: 0.78rem;
-      letter-spacing: 0.16em;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--silver-dim);
       text-decoration: none;
-      transition: color 0.25s var(--ease);
+      transition: color 0.2s;
       position: relative;
     }
     .nav-main a:hover, .nav-main a.active { color: var(--silver-bright); }
     .nav-main a.active::after {
       content: "";
       position: absolute;
-      bottom: -4px; left: 0;
+      bottom: -5px; left: 0;
       width: 100%; height: 1px;
-      background: var(--silver);
+      background: var(--metal);
     }
-
-    .lang-switch { display: flex; gap: 0.6rem; font-size: 0.72rem; letter-spacing: 0.12em; }
+    .lang-switch { display: flex; gap: 0.5rem; font-size: 0.68rem; letter-spacing: 0.14em; }
     .lang-switch button {
       background: none; border: none;
       color: var(--silver-dim);
       cursor: pointer;
-      padding: 0.2rem 0.35rem;
-      transition: color 0.25s;
+      padding: 0.15rem 0.3rem;
       font-family: inherit;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.12em;
+      transition: color 0.2s;
     }
     .lang-switch button:hover, .lang-switch button.active { color: var(--silver-bright); }
 
-    .section { display: none; min-height: 100vh; padding-top: 5.5rem; }
-    .section.active { display: block; }
+    .section {
+      display: none;
+      min-height: 100vh;
+      padding-top: 5rem;
+      opacity: 0;
+      filter: blur(6px) contrast(1.15);
+      transform: scale(1.02);
+      transition: opacity 0.55s var(--ease), filter 0.55s var(--ease), transform 0.55s var(--ease);
+    }
+    .section.active {
+      display: block;
+      opacity: 1;
+      filter: blur(0) contrast(1);
+      transform: scale(1);
+    }
+    .section.leaving {
+      display: block;
+      opacity: 0;
+      filter: blur(8px) contrast(1.2) hue-rotate(-8deg);
+      transform: scale(0.985);
+    }
 
-    /* HOME */
     #home { padding: 0; height: 100vh; position: relative; overflow: hidden; }
     .home-image {
       position: absolute; inset: 0;
-      background: #0a0e1a center / cover no-repeat;
+      background: #060a14 center / cover no-repeat;
       background-image: url("images/home.jpg");
-      filter: brightness(0.78) contrast(1.05);
-      transition: transform 12s var(--ease);
+      filter: brightness(0.72) contrast(1.12) saturate(0.9);
+      transition: transform 14s var(--ease);
     }
-    .home-image:hover { transform: scale(1.03); }
+    .home-image:hover { transform: scale(1.04); }
     .home-overlay {
       position: absolute; inset: 0;
-      background: linear-gradient(to top, rgba(5,7,15,0.75) 0%, rgba(5,7,15,0.15) 45%, rgba(5,7,15,0.4) 100%);
+      background: linear-gradient(to top, rgba(3,5,12,0.82) 0%, rgba(3,5,12,0.2) 40%, rgba(3,5,12,0.45) 100%);
       display: flex; flex-direction: column; justify-content: flex-end;
-      padding: 4rem 3rem;
+      padding: 3.5rem 2.5rem;
     }
     .home-title {
-      font-size: clamp(1.8rem, 4vw, 3.2rem);
-      font-weight: 400;
-      letter-spacing: 0.22em;
+      font-size: clamp(1.7rem, 3.8vw, 2.9rem);
+      font-weight: 500;
+      letter-spacing: 0.28em;
       text-transform: uppercase;
       color: var(--silver-bright);
-      margin-bottom: 0.6rem;
+      margin-bottom: 0.5rem;
     }
-    .home-sub { font-size: 0.85rem; letter-spacing: 0.18em; color: var(--silver-dim); text-transform: uppercase; }
+    .home-sub { font-size: 0.78rem; letter-spacing: 0.22em; color: var(--silver-dim); text-transform: uppercase; }
 
-    /* WORK */
-    #work { padding-top: 5.5rem; display: none; }
+    #work { padding-top: 5rem; display: none; }
     #work.active { display: flex; min-height: 100vh; }
 
     .work-sidebar {
-      width: 280px; flex-shrink: 0;
-      padding: 1.5rem 1.8rem 3rem;
-      border-right: 1px solid var(--line);
+      width: 260px;
+      flex-shrink: 0;
+      padding: 1.2rem 1.4rem 3rem 1.8rem;
       overflow-y: auto;
-      max-height: calc(100vh - 5.5rem);
-      position: sticky; top: 5.5rem;
-      background: rgba(8, 12, 22, 0.6);
+      max-height: calc(100vh - 5rem);
+      position: sticky;
+      top: 5rem;
+      background: transparent;
     }
-    .work-sidebar h3 {
-      font-size: 0.68rem;
-      letter-spacing: 0.2em;
+    .work-cat {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.28em;
       text-transform: uppercase;
-      color: var(--silver-dim);
-      margin: 1.8rem 0 0.7rem;
-      font-weight: 500;
+      color: var(--silver-bright);
+      margin: 1.9rem 0 0.65rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid rgba(180, 190, 210, 0.18);
     }
-    .work-sidebar h3:first-child { margin-top: 0.5rem; }
+    .work-cat:first-child { margin-top: 0.3rem; }
     .work-list { list-style: none; }
-    .work-list li { margin-bottom: 0.35rem; }
+    .work-list li { margin-bottom: 0.15rem; }
     .work-list a {
       display: block;
-      font-size: 0.88rem;
-      color: var(--text-muted);
+      font-size: 0.82rem;
+      color: var(--muted);
       text-decoration: none;
-      padding: 0.25rem 0;
-      transition: color 0.25s;
+      padding: 0.28rem 0;
       line-height: 1.35;
+      transition: color 0.2s, padding-left 0.2s;
+      word-break: break-word;
     }
-    .work-list a:hover, .work-list a.active { color: var(--silver-bright); }
-
+    .work-list a:hover, .work-list a.active {
+      color: var(--silver-bright);
+      padding-left: 0.35rem;
+    }
     .work-main {
       flex: 1;
-      padding: 2rem 3rem 4rem;
+      padding: 1.5rem 2.5rem 4rem 1.5rem;
       overflow-y: auto;
-      max-height: calc(100vh - 5.5rem);
+      max-height: calc(100vh - 5rem);
     }
     .work-placeholder {
       display: flex; align-items: center; justify-content: center;
-      height: 60vh;
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      letter-spacing: 0.12em;
+      height: 55vh;
+      color: var(--muted);
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
     }
-
-    .work-detail { display: none; animation: fadeIn 0.45s var(--ease); }
+    .work-detail {
+      display: none;
+      max-width: 720px;
+      animation: detailIn 0.5s var(--ease);
+    }
     .work-detail.active { display: block; }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .work-hero {
-      width: 100%; height: 48vh; min-height: 320px;
-      background: #0a0e1a center / cover no-repeat;
-      margin-bottom: 2.2rem;
-      position: relative;
-      border: 1px solid var(--line);
-    }
-    .work-hero::after {
-      content: "";
-      position: absolute; inset: 0;
-      background: linear-gradient(to top, rgba(5,7,15,0.5), transparent 40%);
-    }
-
-    .work-meta {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2rem;
-      margin-bottom: 2.5rem;
-      max-width: 900px;
+    @keyframes detailIn {
+      from { opacity: 0; transform: translateY(12px); filter: blur(4px); }
+      to { opacity: 1; transform: translateY(0); filter: blur(0); }
     }
     .work-title {
-      font-size: 1.6rem;
-      font-weight: 400;
-      letter-spacing: 0.06em;
+      font-size: 1.55rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
       color: var(--silver-bright);
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.35rem;
+      line-height: 1.25;
+      word-break: break-word;
     }
-    .work-year { font-size: 0.8rem; color: var(--silver-dim); letter-spacing: 0.1em; }
-    .work-info { font-size: 0.85rem; color: var(--text-muted); line-height: 1.7; }
-    .work-info p { margin-bottom: 0.4rem; }
-    .work-desc {
-      max-width: 640px;
-      font-size: 0.95rem;
-      line-height: 1.75;
-      color: var(--text);
-      margin-bottom: 2.8rem;
-    }
-    .work-gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 1.2rem;
-      margin-top: 1rem;
-    }
-    .work-gallery img {
-      width: 100%; height: 220px;
-      object-fit: cover;
-      border: 1px solid var(--line);
-      transition: opacity 0.3s;
-      background: #0a0e1a;
-    }
-    .work-gallery img:hover { opacity: 0.9; }
-
-    /* CV */
-    #cv { padding: 6rem 3rem 5rem; max-width: 860px; margin: 0 auto; }
-    .cv-block { margin-bottom: 3.5rem; }
-    .cv-block h2 {
+    .work-year {
       font-size: 0.75rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
+      letter-spacing: 0.12em;
       color: var(--silver-dim);
       margin-bottom: 1.4rem;
-      font-weight: 500;
+      text-transform: uppercase;
     }
-    .note-text { font-size: 1.02rem; line-height: 1.85; color: var(--text); max-width: 620px; }
-    .note-text p { margin-bottom: 1.3rem; }
-    .cv-list { list-style: none; }
-    .cv-list li { margin-bottom: 0.9rem; font-size: 0.92rem; line-height: 1.55; color: var(--text); }
-    .cv-list .year {
-      color: var(--silver-dim);
+    .work-info {
       font-size: 0.82rem;
-      letter-spacing: 0.04em;
-      min-width: 110px;
-      display: inline-block;
+      color: var(--muted);
+      line-height: 1.65;
+      margin-bottom: 1.6rem;
+      border-left: 1px solid rgba(180, 190, 210, 0.22);
+      padding-left: 1rem;
     }
-    .cv-grid { display: grid; grid-template-columns: 140px 1fr; gap: 0.5rem 1.5rem; font-size: 0.92rem; }
-    .cv-grid dt { color: var(--silver-dim); font-size: 0.82rem; letter-spacing: 0.06em; }
-    .cv-grid dd { color: var(--text); }
-
-    /* CONTACT */
-    #contact { padding: 8rem 3rem 5rem; max-width: 600px; margin: 0 auto; }
-    .contact-title {
-      font-size: 0.75rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--silver-dim);
-      margin-bottom: 2.5rem;
+    .work-info p { margin-bottom: 0.25rem; }
+    .work-desc {
+      font-size: 0.92rem;
+      line-height: 1.75;
+      color: var(--text);
+      margin-bottom: 2.2rem;
+      max-width: 560px;
     }
-    .contact-item { margin-bottom: 1.6rem; }
-    .contact-label {
+    .work-longtext { margin: 1.5rem 0 2.5rem; max-width: 540px; }
+    .work-longtext h4 {
       font-size: 0.72rem;
-      letter-spacing: 0.15em;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--metal);
+      margin: 1.8rem 0 0.7rem;
+    }
+    .work-longtext p {
+      font-size: 0.9rem;
+      line-height: 1.8;
+      color: var(--text);
+      margin-bottom: 1rem;
+      opacity: 0.92;
+    }
+    .work-gallery {
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+      margin-top: 0.5rem;
+    }
+    .work-gallery img {
+      width: 100%;
+      max-width: 640px;
+      height: auto;
+      min-height: 280px;
+      max-height: 720px;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      background: #060a14;
+      display: block;
+      transition: opacity 0.3s, filter 0.3s;
+    }
+    .work-gallery img:hover { opacity: 0.92; filter: contrast(1.05); }
+
+    .gallery-vertical-scroll {
+      display: flex;
+      flex-direction: row;
+      gap: 0.9rem;
+      overflow-x: auto;
+      padding-bottom: 0.8rem;
+      margin: 1rem 0 2rem;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+    }
+    .gallery-vertical-scroll img {
+      flex: 0 0 auto;
+      width: 220px;
+      height: 340px;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      scroll-snap-align: start;
+      background: #060a14;
+    }
+    .gallery-vertical-scroll::-webkit-scrollbar { height: 3px; }
+    .gallery-vertical-scroll::-webkit-scrollbar-track { background: rgba(255,255,255,0.04); }
+    .gallery-vertical-scroll::-webkit-scrollbar-thumb { background: var(--metal); }
+
+    .video-embed {
+      position: relative;
+      width: 100%;
+      max-width: 640px;
+      aspect-ratio: 16/9;
+      background: #060a14;
+      border: 1px solid var(--line);
+      margin-bottom: 1.4rem;
+    }
+    .video-embed iframe, .video-embed video { width: 100%; height: 100%; border: none; }
+
+    .external-links {
+      margin: 1rem 0 1.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+    .external-links a {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--metal);
+      text-decoration: none;
+      border: 1px solid rgba(180, 190, 210, 0.25);
+      padding: 0.35rem 0.7rem;
+      transition: color 0.2s, border-color 0.2s, background 0.2s;
+    }
+    .external-links a:hover {
+      color: var(--silver-bright);
+      border-color: var(--metal);
+      background: rgba(180, 190, 210, 0.06);
+    }
+
+    #bio { padding: 6rem 2.5rem 5rem; max-width: 720px; margin: 0 auto; }
+    .bio-name {
+      font-size: 1.6rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--silver-bright);
+      margin-bottom: 0.5rem;
+    }
+    .bio-meta {
+      font-size: 0.88rem;
+      color: var(--silver-dim);
+      line-height: 1.6;
+      margin-bottom: 2.8rem;
+    }
+    .bio-block { margin-bottom: 2.8rem; }
+    .bio-block h2 {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--silver-bright);
+      margin-bottom: 1.1rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid rgba(180, 190, 210, 0.15);
+    }
+    .note-text { font-size: 0.95rem; line-height: 1.8; color: var(--text); max-width: 580px; }
+    .note-text p { margin-bottom: 1.15rem; }
+    .bio-list { list-style: none; }
+    .bio-list li {
+      margin-bottom: 0.75rem;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--text);
+      display: grid;
+      grid-template-columns: 90px 1fr;
+      gap: 0.6rem;
+    }
+    .bio-list .year { color: var(--silver-dim); font-size: 0.78rem; letter-spacing: 0.06em; }
+
+    #contact { padding: 8rem 2.5rem 5rem; max-width: 520px; margin: 0 auto; }
+    .contact-title {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--silver-bright);
+      margin-bottom: 2.5rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid rgba(180, 190, 210, 0.15);
+    }
+    .contact-row { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+    .contact-icon {
+      width: 36px; height: 36px;
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(180, 190, 210, 0.22);
+      color: var(--metal);
+      transition: color 0.2s, border-color 0.2s, background 0.2s;
+      text-decoration: none;
+    }
+    .contact-icon svg { width: 16px; height: 16px; fill: currentColor; }
+    .contact-row:hover .contact-icon {
+      color: var(--silver-bright);
+      border-color: var(--metal);
+      background: rgba(180, 190, 210, 0.06);
+    }
+    .contact-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--silver-dim);
-      margin-bottom: 0.3rem;
+      margin-bottom: 0.15rem;
     }
     .contact-value {
-      font-size: 1.05rem;
+      font-size: 0.95rem;
       color: var(--silver-bright);
       text-decoration: none;
-      transition: color 0.25s;
+      transition: color 0.2s;
     }
     .contact-value:hover { color: #fff; }
 
-    /* LANGUAGE */
     [data-lang] { display: none; }
     [data-lang].show { display: block; }
     span[data-lang].show { display: inline; }
 
-    /* RESPONSIVE */
     @media (max-width: 900px) {
-      .topbar { padding: 1.1rem 1.4rem; }
-      .nav-main { gap: 1.3rem; }
+      .topbar { padding: 1rem 1.2rem; }
+      .nav-main { gap: 1.2rem; }
       #work.active { flex-direction: column; }
       .work-sidebar {
         width: 100%; max-height: none; position: static;
-        border-right: none; border-bottom: 1px solid var(--line);
-        padding: 1.2rem 1.4rem;
+        padding: 1rem 1.2rem 1.5rem;
+        border-bottom: 1px solid var(--line);
       }
-      .work-main { padding: 1.5rem 1.4rem 3rem; max-height: none; }
-      .work-meta { grid-template-columns: 1fr; gap: 1.2rem; }
-      #cv, #contact { padding-left: 1.4rem; padding-right: 1.4rem; }
+      .work-main { padding: 1.4rem 1.2rem 3rem; max-height: none; }
+      #bio, #contact { padding-left: 1.2rem; padding-right: 1.2rem; }
+      .bio-list li { grid-template-columns: 70px 1fr; }
     }
     @media (max-width: 600px) {
       .nav-main { display: none; }
-      .home-overlay { padding: 2.5rem 1.5rem; }
-      .work-gallery { grid-template-columns: 1fr; }
+      .home-overlay { padding: 2.2rem 1.3rem; }
+      .gallery-vertical-scroll img { width: 160px; height: 260px; }
     }
   </style>
 </head>
 <body>
   <div class="site">
-
     <header class="topbar">
-      <a href="#home" class="logo" data-section="home">
-        TAN ZEYINGZI <span>谭泽英子</span>
-      </a>
+      <a href="#home" class="logo" data-section="home">TAN ZEYINGZI <span>谭泽英子</span></a>
       <nav>
         <ul class="nav-main">
           <li>
@@ -334,9 +456,9 @@
             <a href="#work" data-section="work" data-lang="zh">作品</a>
           </li>
           <li>
-            <a href="#cv" data-section="cv" data-lang="en" class="show">CV</a>
-            <a href="#cv" data-section="cv" data-lang="fr">CV</a>
-            <a href="#cv" data-section="cv" data-lang="zh">简历</a>
+            <a href="#bio" data-section="bio" data-lang="en" class="show">Bio</a>
+            <a href="#bio" data-section="bio" data-lang="fr">Bio</a>
+            <a href="#bio" data-section="bio" data-lang="zh">简介</a>
           </li>
           <li>
             <a href="#contact" data-section="contact" data-lang="en" class="show">Contact</a>
@@ -352,7 +474,6 @@
       </div>
     </header>
 
-    <!-- HOME -->
     <section id="home" class="section active">
       <div class="home-image"></div>
       <div class="home-overlay">
@@ -365,92 +486,41 @@
       </div>
     </section>
 
-    <!-- WORK -->
     <section id="work" class="section">
       <aside class="work-sidebar">
-        <h3>
-          <span data-lang="en" class="show">Sound</span>
-          <span data-lang="fr">Son</span>
-          <span data-lang="zh">声音</span>
-        </h3>
+        <div class="work-cat"><span data-lang="en" class="show">Sound</span><span data-lang="fr">Son</span><span data-lang="zh">声音</span></div>
         <ul class="work-list">
-          <li><a href="#" data-work="phone-circle">
-            <span data-lang="en" class="show">Circle of Voices</span>
-            <span data-lang="fr">Cercle de voix</span>
-            <span data-lang="zh">声音之环</span>
-          </a></li>
+          <li><a href="#" data-work="live-set">Live Set</a></li>
+          <li><a href="#" data-work="night-ferry"><span data-lang="en" class="show">Night Ferry</span><span data-lang="fr">Night Ferry</span><span data-lang="zh">夜航船</span></a></li>
+          <li><a href="#" data-work="a-door">A Door, And Welcome</a></li>
+          <li><a href="#" data-work="never-ask-ii">I Never Ask as Much But A Thousand Time II</a></li>
+          <li><a href="#" data-work="soundcloud"><span data-lang="en" class="show">SoundCloud / Releases</span><span data-lang="fr">SoundCloud / Sorties</span><span data-lang="zh">SoundCloud / 发行</span></a></li>
         </ul>
-
-        <h3>
-          <span data-lang="en" class="show">Performance</span>
-          <span data-lang="fr">Performance</span>
-          <span data-lang="zh">表演</span>
-        </h3>
+        <div class="work-cat"><span data-lang="en" class="show">Performance</span><span data-lang="fr">Performance</span><span data-lang="zh">表演</span></div>
         <ul class="work-list">
-          <li><a href="#" data-work="apres">
-            <span data-lang="en" class="show">Après…après?</span>
-            <span data-lang="fr">Après…après?</span>
-            <span data-lang="zh">之后……之后？</span>
-          </a></li>
-          <li><a href="#" data-work="aphasie">
-            <span data-lang="en" class="show">Mon aphasie</span>
-            <span data-lang="fr">Mon aphasie</span>
-            <span data-lang="zh">我的失语</span>
-          </a></li>
+          <li><a href="#" data-work="apres">Après…Après?</a></li>
+          <li><a href="#" data-work="aphasie">Mon Aphasie</a></li>
+          <li><a href="#" data-work="o">O</a></li>
+          <li><a href="#" data-work="autotune">Autotune</a></li>
         </ul>
-
-        <h3>
-          <span data-lang="en" class="show">Digital Art</span>
-          <span data-lang="fr">Art numérique</span>
-          <span data-lang="zh">数字艺术</span>
-        </h3>
+        <div class="work-cat"><span data-lang="en" class="show">Textile</span><span data-lang="fr">Textile</span><span data-lang="zh">纺织</span></div>
         <ul class="work-list">
-          <li><a href="#" data-work="flowing">
-            <span data-lang="en" class="show">Flowing water never decays</span>
-            <span data-lang="fr">Flowing water never decays</span>
-            <span data-lang="zh">流水不腐</span>
-          </a></li>
-          <li><a href="#" data-work="never-ask">
-            <span data-lang="en" class="show">I never ask as much but thousands</span>
-            <span data-lang="fr">I never ask as much but thousands</span>
-            <span data-lang="zh">我从不问那么多，却有成千上万</span>
-          </a></li>
+          <li><a href="#" data-work="costume">Costume</a></li>
+          <li><a href="#" data-work="see-it">See it and name it</a></li>
+          <li><a href="#" data-work="avidya">Avidyā</a></li>
+          <li><a href="#" data-work="love-is">Love is your name, desire is my voice</a></li>
         </ul>
-
-        <h3>
-          <span data-lang="en" class="show">Film</span>
-          <span data-lang="fr">Film</span>
-          <span data-lang="zh">影像</span>
-        </h3>
+        <div class="work-cat"><span data-lang="en" class="show">Digital Art</span><span data-lang="fr">Art numérique</span><span data-lang="zh">数字艺术</span></div>
         <ul class="work-list">
-          <li><a href="#" data-work="son-reve">
-            <span data-lang="en" class="show">Son Rêve</span>
-            <span data-lang="fr">Son Rêve</span>
-            <span data-lang="zh">她的梦</span>
-          </a></li>
+          <li><a href="#" data-work="flowing">Flowing water never decays</a></li>
+          <li><a href="#" data-work="never-ask-i">I Never Ask as Much But A Thousand Time I</a></li>
+          <li><a href="#" data-work="find-me">Find Me</a></li>
         </ul>
-
-        <h3>
-          <span data-lang="en" class="show">Textile</span>
-          <span data-lang="fr">Textile</span>
-          <span data-lang="zh">纺织</span>
-        </h3>
+        <div class="work-cat"><span data-lang="en" class="show">Film</span><span data-lang="fr">Film</span><span data-lang="zh">影像</span></div>
         <ul class="work-list">
-          <li><a href="#" data-work="scruter">
-            <span data-lang="en" class="show">Scruter</span>
-            <span data-lang="fr">Scruter</span>
-            <span data-lang="zh">窥视</span>
-          </a></li>
-          <li><a href="#" data-work="avidya">
-            <span data-lang="en" class="show">Avidyā (ignorance)</span>
-            <span data-lang="fr">Avidyā (ignorance)</span>
-            <span data-lang="zh">无明</span>
-          </a></li>
-          <li><a href="#" data-work="costumes">
-            <span data-lang="en" class="show">Sculptural Costumes</span>
-            <span data-lang="fr">Costumes sculpturaux</span>
-            <span data-lang="zh">雕塑服装</span>
-          </a></li>
+          <li><a href="#" data-work="son-reve">Son Rêve</a></li>
+          <li><a href="#" data-work="un-dos-tres">Un Dos Tres</a></li>
+          <li><a href="#" data-work="film-poetic">Film Poetic</a></li>
         </ul>
       </aside>
 
@@ -461,358 +531,479 @@
           <span data-lang="zh">选择作品 →</span>
         </div>
 
-        <!-- Circle of Voices -->
-        <article class="work-detail" id="work-phone-circle">
-          <div class="work-hero" style="background-image: url('images/phone-circle-1.jpg')"></div>
-          <div class="work-meta">
-            <div>
-              <h2 class="work-title">
-                <span data-lang="en" class="show">Circle of Voices</span>
-                <span data-lang="fr">Cercle de voix</span>
-                <span data-lang="zh">声音之环</span>
-              </h2>
-              <p class="work-year">2025–2026</p>
-            </div>
-            <div class="work-info">
-              <p><span data-lang="en" class="show">Interactive sound installation</span><span data-lang="fr">Installation sonore interactive</span><span data-lang="zh">互动声音装置</span></p>
-              <p><span data-lang="en" class="show">8 speakers in a circle, telephone at the center</span><span data-lang="fr">8 haut-parleurs en cercle, téléphone au centre</span><span data-lang="zh">八个扬声器围成圆，中心放置电话</span></p>
-            </div>
+        <article class="work-detail" id="work-live-set">
+          <h2 class="work-title">Live Set</h2>
+          <p class="work-year"><span data-lang="en" class="show">Live electronic / performance</span><span data-lang="fr">Live électronique / performance</span><span data-lang="zh">现场电子 / 表演</span></p>
+          <div class="work-info">
+            <p data-lang="en" class="show">Live sets and electronic performances. Video documentation and vertical photo sequence.</p>
+            <p data-lang="fr">Live sets et performances électroniques. Documentation vidéo et séquence photo verticale.</p>
+            <p data-lang="zh">现场电子与表演。视频记录与竖版照片序列。</p>
           </div>
           <div class="work-desc">
-            <p data-lang="en" class="show">Visitors can pick up the telephone to ask a question, confide, or simply speak. Their words remain clear only to themselves. For everyone else, the voice transforms into distorted fragments, noise and circulating sound in the space.</p>
-            <p data-lang="fr">Les visiteurs peuvent décrocher le téléphone pour poser une question, se confier ou simplement parler. Leurs paroles ne restent audibles et claires que pour eux-mêmes. Pour tous les autres, la voix se transforme en fragments distordus, en bruit et en sons circulant dans l’espace.</p>
-            <p data-lang="zh">访客可以拿起电话提问、倾诉或只是说话。他们的话语仅对自己清晰可闻。对其他人而言，声音转化为扭曲的碎片、噪音与在空间中流转的声响。</p>
+            <p data-lang="en" class="show">Place your live set video here (YouTube / Vimeo embed or local file). Below: vertical photos that scroll horizontally.</p>
+            <p data-lang="fr">Placez ici la vidéo du live set. Ci-dessous : photos verticales en défilement horizontal.</p>
+            <p data-lang="zh">在此放置 live set 视频。下方为可横向滑动的竖版照片。</p>
           </div>
-          <div class="work-gallery">
-            <img src="images/phone-circle-2.jpg" alt="" />
-            <img src="images/phone-circle-3.jpg" alt="" />
-            <img src="images/phone-circle-4.jpg" alt="" />
+          <div class="video-embed"></div>
+          <div class="gallery-vertical-scroll">
+            <img src="images/live-set-1.jpg" alt="" />
+            <img src="images/live-set-2.jpg" alt="" />
+            <img src="images/live-set-3.jpg" alt="" />
+            <img src="images/live-set-4.jpg" alt="" />
+            <img src="images/live-set-5.jpg" alt="" />
           </div>
         </article>
 
-        <!-- Après...après? -->
-        <article class="work-detail" id="work-apres">
-          <div class="work-hero" style="background-image: url('images/apres-1.jpg')"></div>
-          <div class="work-meta">
-            <div>
-              <h2 class="work-title">Après…après?</h2>
-              <p class="work-year">2026 · 11′ · ENSA Bourges</p>
-            </div>
-            <div class="work-info">
-              <p><span data-lang="en" class="show">Performance</span><span data-lang="fr">Performance</span><span data-lang="zh">表演</span></p>
-              <p><span data-lang="en" class="show">Original composition · Mapping: Tom Quesnel, Ana Leleu</span><span data-lang="fr">Composition originale · Mapping : Tom Quesnel, Ana Leleu</span><span data-lang="zh">原创作曲 · 投影映射：Tom Quesnel, Ana Leleu</span></p>
-              <p><span data-lang="en" class="show">Performers: Tan Zeyingzi, Hsu Cho Wei, Minkyoung Kim</span><span data-lang="fr">Performeuses : Tan Zeyingzi, Hsu Cho Wei, Minkyoung Kim</span><span data-lang="zh">表演者：谭泽英子、Hsu Cho Wei、Minkyoung Kim</span></p>
-            </div>
+        <article class="work-detail" id="work-night-ferry">
+          <h2 class="work-title"><span data-lang="en" class="show">Night Ferry</span><span data-lang="fr">Night Ferry</span><span data-lang="zh">夜航船</span></h2>
+          <p class="work-year"><span data-lang="en" class="show">Music / composition</span><span data-lang="fr">Musique / composition</span><span data-lang="zh">音乐 / 作曲</span></p>
+          <div class="work-info">
+            <p data-lang="en" class="show">Original music work.</p>
+            <p data-lang="fr">Œuvre musicale originale.</p>
+            <p data-lang="zh">原创音乐作品。</p>
           </div>
           <div class="work-desc">
-            <p data-lang="en" class="show">A collective performance where bodies, light and original electronic sound create a charged, immersive space. The work explores the friction between formal control and organic chaos.</p>
-            <p data-lang="fr">Une performance collective où corps, lumière et composition électronique originale créent un espace immersif et chargé. L’œuvre explore la friction entre maîtrise formelle et chaos organique.</p>
-            <p data-lang="zh">一场集体表演，身体、光线与原创电子声音共同构建充满张力的沉浸空间。作品探索形式控制与有机混沌之间的摩擦。</p>
+            <p data-lang="en" class="show">Short description of Night Ferry. Link to SoundCloud / Spotify when ready.</p>
+            <p data-lang="fr">Courte description de Night Ferry.</p>
+            <p data-lang="zh">《夜航船》的简短介绍。整理好后可添加 SoundCloud / Spotify 链接。</p>
+          </div>
+          <div class="external-links">
+            <a href="https://soundcloud.com/ying-zi-innzi" target="_blank" rel="noopener">SoundCloud</a>
           </div>
           <div class="work-gallery">
+            <img src="images/night-ferry-1.jpg" alt="" />
+            <img src="images/night-ferry-2.jpg" alt="" />
+            <img src="images/night-ferry-3.jpg" alt="" />
+          </div>
+        </article>
+
+        <article class="work-detail" id="work-a-door">
+          <h2 class="work-title">A Door, And Welcome</h2>
+          <p class="work-year"><span data-lang="en" class="show">Music + text · radio works</span><span data-lang="fr">Musique + texte · œuvres radiophoniques</span><span data-lang="zh">音乐 + 文本 · 电台作品</span></p>
+          <div class="work-info">
+            <p data-lang="en" class="show">Music works with accompanying texts. Radio pieces and three longer texts.</p>
+            <p data-lang="fr">Œuvres musicales accompagnées de textes. Pièces radiophoniques et trois textes longs.</p>
+            <p data-lang="zh">带文本的音乐作品。电台作品与三篇长文。</p>
+          </div>
+          <div class="work-desc">
+            <p data-lang="en" class="show">Replace the placeholder texts below with your three full texts.</p>
+            <p data-lang="fr">Remplacez les textes ci-dessous par vos trois textes complets.</p>
+            <p data-lang="zh">请将下方占位文本替换为你的三篇完整文章。</p>
+          </div>
+          <div class="work-longtext">
+            <h4><span data-lang="en" class="show">Text I</span><span data-lang="fr">Texte I</span><span data-lang="zh">文本一</span></h4>
+            <p data-lang="en" class="show">Paste the first long text here. The layout keeps generous line-height and measured width so the text stays readable and sharp against the dark ground.</p>
+            <p data-lang="fr">Collez ici le premier texte long.</p>
+            <p data-lang="zh">在此粘贴第一篇长文。排版保留充足行距与适中行宽。</p>
+            <h4><span data-lang="en" class="show">Text II</span><span data-lang="fr">Texte II</span><span data-lang="zh">文本二</span></h4>
+            <p data-lang="en" class="show">Paste the second long text here.</p>
+            <p data-lang="fr">Collez ici le deuxième texte long.</p>
+            <p data-lang="zh">在此粘贴第二篇长文。</p>
+            <h4><span data-lang="en" class="show">Text III</span><span data-lang="fr">Texte III</span><span data-lang="zh">文本三</span></h4>
+            <p data-lang="en" class="show">Paste the third long text here.</p>
+            <p data-lang="fr">Collez ici le troisième texte long.</p>
+            <p data-lang="zh">在此粘贴第三篇长文。</p>
+          </div>
+          <div class="work-gallery">
+            <img src="images/a-door-1.jpg" alt="" />
+            <img src="images/a-door-2.jpg" alt="" />
+            <img src="images/a-door-3.jpg" alt="" />
+          </div>
+        </article>
+
+        <article class="work-detail" id="work-never-ask-ii">
+          <h2 class="work-title">I Never Ask as Much But A Thousand Time II</h2>
+          <p class="work-year"><span data-lang="en" class="show">Sound work</span><span data-lang="fr">Œuvre sonore</span><span data-lang="zh">声音作品</span></p>
+          <div class="work-info">
+            <p data-lang="en" class="show">Sound piece (companion / second iteration).</p>
+            <p data-lang="fr">Pièce sonore (version / itération II).</p>
+            <p data-lang="zh">声音作品（第二版 / 迭代）。</p>
+          </div>
+          <div class="work-desc">
+            <p data-lang="en" class="show">Short description of this sound work.</p>
+            <p data-lang="fr">Courte description de cette œuvre sonore.</p>
+            <p data-lang="zh">该声音作品的简短介绍。</p>
+          </div>
+          <div class="work-gallery">
+            <img src="images/never-ask-ii-1.jpg" alt="" />
+            <img src="images/never-ask-ii-2.jpg" alt="" />
+            <img src="images/never-ask-ii-3.jpg" alt="" />
+          </div>
+        </article>
+
+        <article class="work-detail" id="work-soundcloud">
+          <h2 class="work-title"><span data-lang="en" class="show">SoundCloud / Releases</span><span data-lang="fr">SoundCloud / Sorties</span><span data-lang="zh">SoundCloud / 发行</span></h2>
+          <p class="work-year"><span data-lang="en" class="show">Ongoing · platforms in progress</span><span data-lang="fr">En cours · plateformes en préparation</span><span data-lang="zh">进行中 · 平台整理中</span></p>
+          <div class="work-info">
+            <p data-lang="en" class="show">Selected tracks and releases on SoundCloud and other platforms (Spotify etc. — still being organized).</p>
+            <p data-lang="fr">Pistes et sorties sur SoundCloud et d’autres plateformes (Spotify etc. — encore en cours d’organisation).</p>
+            <p data-lang="zh">SoundCloud 及其他平台上的选曲与发行（Spotify 等仍在整理）。</p>
+          </div>
+          <div class="work-desc">
+            <p data-lang="en" class="show">List track titles here as you finalize them, or embed a SoundCloud player. For now this page links to your profile.</p>
+            <p data-lang="fr">Listez les titres ici au fur et à mesure, ou intégrez un lecteur SoundCloud.</p>
+            <p data-lang="zh">整理好后可在此列出曲目，或嵌入 SoundCloud 播放器。目前此页链向你的主页。</p>
+          </div>
+          <div class="external-links">
+            <a href="https://soundcloud.com/ying-zi-innzi" target="_blank" rel="noopener">Ïnnzi on SoundCloud</a>
+          </div>
+        </article>
+
+        <article class="work-detail" id="work-apres">
+          <h2 class="work-title">Après…Après?</h2>
+          <p class="work-year">2026 · 11′ · ENSA Bourges</p>
+          <div class="work-info">
+            <p><span data-lang="en" class="show">Performance · original composition</span><span data-lang="fr">Performance · composition originale</span><span data-lang="zh">表演 · 原创作曲</span></p>
+            <p><span data-lang="en" class="show">Mapping: Tom Quesnel, Ana Leleu · Performers: Tan Zeyingzi, Hsu Cho Wei, Minkyoung Kim</span><span data-lang="fr">Mapping : Tom Quesnel, Ana Leleu · Performeuses : Tan Zeyingzi, Hsu Cho Wei, Minkyoung Kim</span><span data-lang="zh">映射：Tom Quesnel, Ana Leleu · 表演：谭泽英子、Hsu Cho Wei、Minkyoung Kim</span></p>
+          </div>
+          <div class="work-desc">
+            <p data-lang="en" class="show">Collective performance where bodies, light and original electronic sound form a charged immersive space. Friction between formal control and organic chaos.</p>
+            <p data-lang="fr">Performance collective où corps, lumière et composition électronique originale créent un espace immersif chargé. Friction entre maîtrise formelle et chaos organique.</p>
+            <p data-lang="zh">集体表演：身体、光线与原创电子声音构成充满张力的沉浸空间。形式控制与有机混沌之间的摩擦。</p>
+          </div>
+          <div class="work-gallery">
+            <img src="images/apres-1.jpg" alt="" />
             <img src="images/apres-2.jpg" alt="" />
             <img src="images/apres-3.jpg" alt="" />
-            <img src="images/apres-4.jpg" alt="" />
           </div>
         </article>
 
-        <!-- Mon aphasie -->
         <article class="work-detail" id="work-aphasie">
-          <div class="work-hero" style="background-image: url('images/aphasie-1.jpg')"></div>
-          <div class="work-meta">
-            <div>
-              <h2 class="work-title">Mon aphasie</h2>
-              <p class="work-year">2026 · 6′ · Château d’Eau, Bourges</p>
-            </div>
-            <div class="work-info">
-              <p><span data-lang="en" class="show">Walking performance / textile flag / live chant</span><span data-lang="fr">Performance en marche / drapeau textile / chant en direct</span><span data-lang="zh">行走表演 / 纺织旗帜 / 现场歌唱</span></p>
-              <p><span data-lang="en" class="show">Materials: white fabric, thread, clothing, fabric strips</span><span data-lang="fr">Matériaux : tissu blanc, fil, vêtements, bandes de tissu</span><span data-lang="zh">材料：白布、线、衣物、布条</span></p>
-              <p><span data-lang="en" class="show">Sound: live chant — “South Third Ring East Road” (doudou)</span><span data-lang="fr">Son : chant en direct — « South Third Ring East Road » (doudou)</span><span data-lang="zh">声音：现场歌唱 — 《南三环东路》（doudou）</span></p>
-            </div>
+          <h2 class="work-title">Mon Aphasie</h2>
+          <p class="work-year">2026 · 6′ · Château d’Eau, Bourges</p>
+          <div class="work-info">
+            <p><span data-lang="en" class="show">Walking performance / textile flag / live chant</span><span data-lang="fr">Performance en marche / drapeau textile / chant en direct</span><span data-lang="zh">行走表演 / 纺织旗帜 / 现场歌唱</span></p>
+            <p><span data-lang="en" class="show">Materials: white fabric, thread, clothing, fabric strips · Sound: live chant — “South Third Ring East Road” (doudou)</span><span data-lang="fr">Matériaux : tissu blanc, fil, vêtements, bandes de tissu · Son : chant en direct — « South Third Ring East Road » (doudou)</span><span data-lang="zh">材料：白布、线、衣物、布条 · 声音：现场歌唱 — 《南三环东路》（doudou）</span></p>
           </div>
           <div class="work-desc">
-            <p data-lang="en" class="show">Words that rise to the chest remain stuck in the throat. Red and black — the most vivid pigments — settle on white fabric and form an immense flag: the words leave meaning to become weight. The chant tears the air while the flag slowly crosses the crowd. These silences finally turn into cries, one by one.</p>
-            <p data-lang="fr">Ces paroles qui montent à la poitrine restent toujours coincées dans la gorge. Le rouge et le noir, les pigments les plus éclatants, se déposent sur le tissu blanc et composent un immense drapeau : les mots quittent le sens pour devenir du poids. Le chant déchire l’air sur place, tandis que le drapeau traverse lentement la foule. Ces silences finissent enfin par se transformer en cris, un à un.</p>
-            <p data-lang="zh">那些涌上胸口的话语始终卡在喉咙里。红与黑——最鲜明的颜料——落在白布上，组成一面巨大的旗帜：词语离开意义，变成重量。歌唱当场撕裂空气，旗帜缓慢穿过人群。这些沉默终于一个接一个地化作呐喊。</p>
+            <p data-lang="en" class="show">Words that rise to the chest remain stuck in the throat. Red and black settle on white fabric and form an immense flag: words leave meaning to become weight. The chant tears the air while the flag slowly crosses the crowd. Silences turn into cries, one by one.</p>
+            <p data-lang="fr">Ces paroles qui montent à la poitrine restent coincées dans la gorge. Le rouge et le noir se déposent sur le tissu blanc et composent un immense drapeau : les mots quittent le sens pour devenir du poids. Le chant déchire l’air, le drapeau traverse lentement la foule. Les silences se transforment en cris, un à un.</p>
+            <p data-lang="zh">涌上胸口的话语卡在喉咙里。红与黑落在白布上，组成巨大旗帜：词语离开意义，变成重量。歌唱撕裂空气，旗帜缓慢穿过人群。沉默一个接一个化作呐喊。</p>
           </div>
           <div class="work-gallery">
+            <img src="images/aphasie-1.jpg" alt="" />
             <img src="images/aphasie-2.jpg" alt="" />
             <img src="images/aphasie-3.jpg" alt="" />
-            <img src="images/aphasie-4.jpg" alt="" />
           </div>
         </article>
 
-        <!-- Flowing water never decays -->
-        <article class="work-detail" id="work-flowing">
-          <div class="work-hero" style="background-image: url('images/flowing-1.jpg')"></div>
-          <div class="work-meta">
-            <div>
-              <h2 class="work-title">Flowing water never decays</h2>
-              <p class="work-year">2025–2026</p>
-            </div>
-            <div class="work-info">
-              <p><span data-lang="en" class="show">Multimedia installation · 250 × 100 cm</span><span data-lang="fr">Installation multimédia · 250 × 100 cm</span><span data-lang="zh">多媒体装置 · 250 × 100 cm</span></p>
-              <p><span data-lang="en" class="show">3 screens, directional speakers, plastic, projection mapping</span><span data-lang="fr">3 écrans, enceintes directionnelles, plastique, projection mapping</span><span data-lang="zh">三块屏幕、定向扬声器、塑料、投影映射</span></p>
-              <p><span data-lang="en" class="show">Original synthesizer composition</span><span data-lang="fr">Composition originale au synthétiseur</span><span data-lang="zh">原创合成器作曲</span></p>
-            </div>
+        <article class="work-detail" id="work-o">
+          <h2 class="work-title">O</h2>
+          <p class="work-year">2025 · Antre Peaux, Bourges</p>
+          <div class="work-info">
+            <p><span data-lang="en" class="show">Performance</span><span data-lang="fr">Performance</span><span data-lang="zh">表演</span></p>
           </div>
           <div class="work-desc">
-            <p data-lang="en" class="show">An installation composed of three screens, a “river” of plastic sheeting with projection mapping, and a sound system. As frequencies move from low to high, the 3D models (church, vacant shop, house) dissolve from solid to vibrating wireframe, then into particles carried by the flow.</p>
-            <p data-lang="fr">Installation composée de trois écrans, d’une « rivière » en bâche plastique et projection mapping, et d’un dispositif sonore. Au passage des basses vers les hautes fréquences, les modélisations (église, commerce vacant, maison) se délitent du solide au filaire vibrant, puis en particules emportées par le flux.</p>
-            <p data-lang="zh">装置由三块屏幕、塑料布构成的「河流」与投影映射、以及声音系统组成。当频率从低到高推进时，三维模型（教堂、空置商店、房屋）从实体溶解为振动的线框，再化为被水流带走的粒子。</p>
+            <p data-lang="en" class="show">Short description of the performance O. Add details, collaborators and documentation as you wish.</p>
+            <p data-lang="fr">Courte description de la performance O.</p>
+            <p data-lang="zh">表演《O》的简短介绍。可补充细节、合作者与记录材料。</p>
           </div>
           <div class="work-gallery">
-            <img src="images/flowing-2.jpg" alt="" />
-            <img src="images/flowing-3.jpg" alt="" />
-            <img src="images/flowing-4.jpg" alt="" />
+            <img src="images/o-1.jpg" alt="" />
+            <img src="images/o-2.jpg" alt="" />
+            <img src="images/o-3.jpg" alt="" />
           </div>
         </article>
 
-        <!-- I never ask as much but thousands -->
-        <article class="work-detail" id="work-never-ask">
-          <div class="work-hero" style="background-image: url('images/never-ask-1.jpg')"></div>
-          <div class="work-meta">
-            <div>
-              <h2 class="work-title">I never ask as much but thousands</h2>
-              <p class="work-year">2025–2026</p>
-            </div>
-            <div class="work-info">
-              <p><span data-lang="en" class="show">Interactive multimedia installation · variable dimensions</span><span data-lang="fr">Installation multimédia interactive · dimensions variables</span><span data-lang="zh">互动多媒体装置 · 尺寸可变</span></p>
-              <p><span data-lang="en" class="show">Microphone, projection mapping, cables</span><span data-lang="fr">Microphone, projection mapping, câbles</span><span data-lang="zh">麦克风、投影映射、线缆</span></p>
-            </div>
+        <article class="work-detail" id="work-autotune">
+          <h2 class="work-title">Autotune</h2>
+          <p class="work-year">2025 · Group concert · ENSA Bourges</p>
+          <div class="work-info">
+            <p><span data-lang="en" class="show">Group concert / performance</span><span data-lang="fr">Concert de groupe / performance</span><span data-lang="zh">团体音乐会 / 表演</span></p>
           </div>
           <div class="work-desc">
-            <p data-lang="en" class="show">Enter and say: What is your question? The visitor’s voice is translated into binary, projected as flowing forms and rotating shapes. The sound returns with infinite delay — a question that never finds an end.</p>
-            <p data-lang="fr">Entrez et dites : Quelle est ta question ? La voix du visiteur est traduite en binaire, projetée en flux et en formes en rotation. Le son revient avec un delay infini : une question qui ne trouve jamais de fin.</p>
-            <p data-lang="zh">进入并说：你的问题是什么？访客的声音被转化为二进制，以流动与旋转的形态投影出来。声音以无限延迟返回——一个永远找不到尽头的问题。</p>
+            <p data-lang="en" class="show">Short description of Autotune. Add photos and video documentation.</p>
+            <p data-lang="fr">Courte description d’Autotune.</p>
+            <p data-lang="zh">《Autotune》的简短介绍。可添加照片与视频记录。</p>
           </div>
           <div class="work-gallery">
-            <img src="images/never-ask-2.jpg" alt="" />
-            <img src="images/never-ask-3.jpg" alt="" />
-            <img src="images/never-ask-4.jpg" alt="" />
+            <img src="images/autotune-1.jpg" alt="" />
+            <img src="images/autotune-2.jpg" alt="" />
+            <img src="images/autotune-3.jpg" alt="" />
           </div>
         </article>
 
-        <!-- Son Rêve -->
-        <article class="work-detail" id="work-son-reve">
-          <div class="work-hero" style="background-image: url('images/son-reve-1.jpg')"></div>
-          <div class="work-meta">
-            <div>
-              <h2 class="work-title">Son Rêve</h2>
-              <p class="work-year">2025 · 5′21 · ENSA Bourges</p>
-            </div>
-            <div class="work-info">
-              <p><span data-lang="en" class="show">Video installation</span><span data-lang="fr">Installation vidéo</span><span data-lang="zh">影像装置</span></p>
-              <p><span data-lang="en" class="show">Materials: video projection, mirror, white pedestal</span><span data-lang="fr">Matériaux : projection vidéo, miroir, socle blanc</span><span data-lang="zh">材料：视频投影、镜子、白色基座</span></p>
-              <p><span data-lang="en" class="show">Original synthesizer composition</span><span data-lang="fr">Composition originale au synthétiseur</span><span data-lang="zh">原创合成器作曲</span></p>
-            </div>
+        <article class="work-detail" id="work-costume">
+          <h2 class="work-title">Costume</h2>
+          <p class="work-year"><span data-lang="en" class="show">Sculptural garments · textile research</span><span data-lang="fr">Vêtements sculpturaux · recherche textile</span><span data-lang="zh">雕塑式服装 · 纺织研究</span></p>
+          <div class="work-info">
+            <p><span data-lang="en" class="show">Various materials: fabric, plastic, denim, satin…</span><span data-lang="fr">Matériaux variés : tissu, plastique, denim, satin…</span><span data-lang="zh">多种材料：布料、塑料、牛仔、缎面……</span></p>
           </div>
           <div class="work-desc">
-            <p data-lang="en" class="show">A video installation about a girl’s nightmare, caught between colour and black-and-white dreams, where reality and dream blur. Tangled threads, a hidden key, a clock without hands and hair on the mirror precipitate her toward disordered time and a fissure of the self.</p>
-            <p data-lang="fr">Installation vidéo sur le cauchemar d’une fille, prise entre des rêves en couleur et en noir et blanc, où réalité et rêve se confondent. Fils emmêlés, clé cachée, horloge sans aiguilles et cheveux sur le miroir la précipitent vers un temps déréglé et une fissure du moi.</p>
-            <p data-lang="zh">关于一个女孩噩梦的影像装置，游走于彩色与黑白梦境之间，现实与梦境相互混淆。纠缠的线、隐藏的钥匙、没有指针的钟与镜子上的头发，将她推向紊乱的时间与自我的裂缝。</p>
+            <p data-lang="en" class="show">The garment acts as a second skin or a material constraint: it sculpts the gesture, slows the movement and transforms the presence of the body in space.</p>
+            <p data-lang="fr">Le vêtement agit comme une seconde peau ou une contrainte matérielle : il sculpte le geste, ralentit le mouvement et transforme la présence du corps dans l’espace.</p>
+            <p data-lang="zh">服装如第二层皮肤或物质约束：它雕塑姿态、放缓动作，改变身体在空间中的存在。</p>
           </div>
           <div class="work-gallery">
-            <img src="images/son-reve-2.jpg" alt="" />
-            <img src="images/son-reve-3.jpg" alt="" />
-            <img src="images/son-reve-4.jpg" alt="" />
+            <img src="images/costume-1.jpg" alt="" />
+            <img src="images/costume-2.jpg" alt="" />
+            <img src="images/costume-3.jpg" alt="" />
           </div>
         </article>
 
-        <!-- Scruter -->
-        <article class="work-detail" id="work-scruter">
-          <div class="work-hero" style="background-image: url('images/scruter-1.jpg')"></div>
-          <div class="work-meta">
-            <div>
-              <h2 class="work-title">Scruter</h2>
-              <p class="work-year">2025</p>
-            </div>
-            <div class="work-info">
-              <p><span data-lang="en" class="show">Textile installation · 2 panels, 200 × 250 cm each</span><span data-lang="fr">Installation textile · 2 panneaux, 200 × 250 cm chacun</span><span data-lang="zh">纺织装置 · 两幅面板，各 200 × 250 cm</span></p>
-              <p><span data-lang="en" class="show">Cotton fabric, mirror, lace, threads</span><span data-lang="fr">Tissu en coton, miroir, dentelle, fils</span><span data-lang="zh">棉布、镜子、蕾丝、线</span></p>
-            </div>
+        <article class="work-detail" id="work-see-it">
+          <h2 class="work-title">See it and name it</h2>
+          <p class="work-year"><span data-lang="en" class="show">Textile work</span><span data-lang="fr">Œuvre textile</span><span data-lang="zh">纺织作品</span></p>
+          <div class="work-info">
+            <p data-lang="en" class="show">Add materials, dimensions and year.</p>
+            <p data-lang="fr">Ajoutez matériaux, dimensions et année.</p>
+            <p data-lang="zh">补充材料、尺寸与年份。</p>
           </div>
           <div class="work-desc">
-            <p data-lang="en" class="show">Two large textile panels suspended in space. Red and black marks, threads and lace form a visual language of scrutiny and residue on white cotton.</p>
-            <p data-lang="fr">Deux grands panneaux textiles suspendus dans l’espace. Marques rouges et noires, fils et dentelle forment un langage visuel de scrutation et de résidu sur coton blanc.</p>
-            <p data-lang="zh">两大幅纺织面板悬置于空间中。红与黑的痕迹、线与蕾丝在白棉布上形成窥视与残留的视觉语言。</p>
+            <p data-lang="en" class="show">Short description of See it and name it.</p>
+            <p data-lang="fr">Courte description de See it and name it.</p>
+            <p data-lang="zh">《See it and name it》的简短介绍。</p>
           </div>
           <div class="work-gallery">
-            <img src="images/scruter-2.jpg" alt="" />
-            <img src="images/scruter-3.jpg" alt="" />
+            <img src="images/see-it-1.jpg" alt="" />
+            <img src="images/see-it-2.jpg" alt="" />
+            <img src="images/see-it-3.jpg" alt="" />
           </div>
         </article>
 
-        <!-- Avidyā -->
         <article class="work-detail" id="work-avidya">
-          <div class="work-hero" style="background-image: url('images/avidya-1.jpg')"></div>
-          <div class="work-meta">
-            <div>
-              <h2 class="work-title">Avidyā (ignorance)</h2>
-              <p class="work-year">2025</p>
-            </div>
-            <div class="work-info">
-              <p><span data-lang="en" class="show">Textile · 200 × 120 cm</span><span data-lang="fr">Textile · 200 × 120 cm</span><span data-lang="zh">纺织 · 200 × 120 cm</span></p>
-              <p><span data-lang="en" class="show">Textile offcuts</span><span data-lang="fr">Chutes de textile</span><span data-lang="zh">纺织边角料</span></p>
-            </div>
+          <h2 class="work-title">Avidyā</h2>
+          <p class="work-year">2025 · Textile · 200 × 120 cm</p>
+          <div class="work-info">
+            <p><span data-lang="en" class="show">Textile offcuts</span><span data-lang="fr">Chutes de textile</span><span data-lang="zh">纺织边角料</span></p>
           </div>
           <div class="work-desc">
             <p data-lang="en" class="show">A dense black assemblage of textile remnants, hanging against stone. The work carries the weight of accumulated fragments and the concept of avidyā — ignorance.</p>
             <p data-lang="fr">Un assemblage dense de chutes textiles noires, accroché contre la pierre. L’œuvre porte le poids de fragments accumulés et le concept d’avidyā — l’ignorance.</p>
-            <p data-lang="zh">由黑色纺织边角料构成的致密集合，悬挂于石墙之上。作品承载着碎片累积的重量与「无明」（avidyā）的概念。</p>
+            <p data-lang="zh">由黑色纺织边角料构成的致密集合，悬挂于石墙之上。作品承载碎片累积的重量与「无明」（avidyā）的概念。</p>
           </div>
           <div class="work-gallery">
+            <img src="images/avidya-1.jpg" alt="" />
             <img src="images/avidya-2.jpg" alt="" />
+            <img src="images/avidya-3.jpg" alt="" />
           </div>
         </article>
 
-        <!-- Sculptural Costumes -->
-        <article class="work-detail" id="work-costumes">
-          <div class="work-hero" style="background-image: url('images/costumes-1.jpg')"></div>
-          <div class="work-meta">
-            <div>
-              <h2 class="work-title">
-                <span data-lang="en" class="show">Sculptural Costumes</span>
-                <span data-lang="fr">Costumes sculpturaux</span>
-                <span data-lang="zh">雕塑服装</span>
-              </h2>
-              <p class="work-year">2024–2026</p>
-            </div>
-            <div class="work-info">
-              <p><span data-lang="en" class="show">Textile research · sculptural garments</span><span data-lang="fr">Recherche textile · vêtements sculpturaux</span><span data-lang="zh">纺织研究 · 雕塑式服装</span></p>
-              <p><span data-lang="en" class="show">Various materials: fabric, plastic, denim, satin…</span><span data-lang="fr">Matériaux variés : tissu, plastique, denim, satin…</span><span data-lang="zh">多种材料：布料、塑料、牛仔、缎面……</span></p>
-            </div>
+        <article class="work-detail" id="work-love-is">
+          <h2 class="work-title">Love is your name, desire is my voice</h2>
+          <p class="work-year"><span data-lang="en" class="show">Textile work</span><span data-lang="fr">Œuvre textile</span><span data-lang="zh">纺织作品</span></p>
+          <div class="work-info">
+            <p data-lang="en" class="show">Add materials, dimensions and year.</p>
+            <p data-lang="fr">Ajoutez matériaux, dimensions et année.</p>
+            <p data-lang="zh">补充材料、尺寸与年份。</p>
           </div>
           <div class="work-desc">
-            <p data-lang="en" class="show">The garment acts as a second skin or a material constraint: it sculpts the gesture, slows the movement and transforms the presence of the body in space. These pieces explore the friction between costume, sculpture and performance.</p>
-            <p data-lang="fr">Le vêtement agit comme une seconde peau ou une contrainte matérielle : il sculpte le geste, ralentit le mouvement et transforme la présence du corps dans l’espace. Ces pièces explorent la friction entre costume, sculpture et performance.</p>
-            <p data-lang="zh">服装如第二层皮肤或物质约束：它雕塑姿态、放缓动作，并改变身体在空间中的存在。这些作品探索服装、雕塑与表演之间的摩擦。</p>
+            <p data-lang="en" class="show">Short description of this textile work.</p>
+            <p data-lang="fr">Courte description de cette œuvre textile.</p>
+            <p data-lang="zh">该纺织作品的简短介绍。</p>
           </div>
           <div class="work-gallery">
-            <img src="images/costumes-2.jpg" alt="" />
-            <img src="images/costumes-3.jpg" alt="" />
-            <img src="images/costumes-4.jpg" alt="" />
-            <img src="images/costumes-5.jpg" alt="" />
+            <img src="images/love-is-1.jpg" alt="" />
+            <img src="images/love-is-2.jpg" alt="" />
+            <img src="images/love-is-3.jpg" alt="" />
+          </div>
+        </article>
+
+        <article class="work-detail" id="work-flowing">
+          <h2 class="work-title">Flowing water never decays</h2>
+          <p class="work-year">2025–2026 · Multimedia installation · 250 × 100 cm</p>
+          <div class="work-info">
+            <p><span data-lang="en" class="show">3 screens, directional speakers, plastic, projection mapping · Original synthesizer composition</span><span data-lang="fr">3 écrans, enceintes directionnelles, plastique, projection mapping · Composition originale au synthétiseur</span><span data-lang="zh">三块屏幕、定向扬声器、塑料、投影映射 · 原创合成器作曲</span></p>
+          </div>
+          <div class="work-desc">
+            <p data-lang="en" class="show">Installation of three screens, a “river” of plastic sheeting with projection mapping, and sound. As frequencies move from low to high, the 3D models dissolve from solid to vibrating wireframe, then into particles carried by the flow.</p>
+            <p data-lang="fr">Installation de trois écrans, d’une « rivière » en bâche plastique et projection mapping, et d’un dispositif sonore. Au passage des basses vers les hautes fréquences, les modélisations se délitent du solide au filaire vibrant, puis en particules emportées par le flux.</p>
+            <p data-lang="zh">三块屏幕、塑料布「河流」与投影映射、声音系统。频率从低到高推进时，三维模型从实体溶解为振动线框，再化为被水流带走的粒子。</p>
+          </div>
+          <div class="work-gallery">
+            <img src="images/flowing-1.jpg" alt="" />
+            <img src="images/flowing-2.jpg" alt="" />
+            <img src="images/flowing-3.jpg" alt="" />
+          </div>
+        </article>
+
+        <article class="work-detail" id="work-never-ask-i">
+          <h2 class="work-title">I Never Ask as Much But A Thousand Time I</h2>
+          <p class="work-year">2025–2026 · Interactive multimedia installation</p>
+          <div class="work-info">
+            <p><span data-lang="en" class="show">Microphone, projection mapping, cables · Variable dimensions</span><span data-lang="fr">Microphone, projection mapping, câbles · Dimensions variables</span><span data-lang="zh">麦克风、投影映射、线缆 · 尺寸可变</span></p>
+          </div>
+          <div class="work-desc">
+            <p data-lang="en" class="show">Enter and say: What is your question? The visitor’s voice is translated into binary, projected as flowing forms and rotating shapes. The sound returns with infinite delay — a question that never finds an end.</p>
+            <p data-lang="fr">Entrez et dites : Quelle est ta question ? La voix du visiteur est traduite en binaire, projetée en flux et en formes en rotation. Le son revient avec un delay infini : une question qui ne trouve jamais de fin.</p>
+            <p data-lang="zh">进入并说：你的问题是什么？访客的声音被转化为二进制，以流动与旋转的形态投影。声音以无限延迟返回——一个永远找不到尽头的问题。</p>
+          </div>
+          <div class="work-gallery">
+            <img src="images/never-ask-i-1.jpg" alt="" />
+            <img src="images/never-ask-i-2.jpg" alt="" />
+            <img src="images/never-ask-i-3.jpg" alt="" />
+          </div>
+        </article>
+
+        <article class="work-detail" id="work-find-me">
+          <h2 class="work-title">Find Me</h2>
+          <p class="work-year"><span data-lang="en" class="show">Digital / interactive work</span><span data-lang="fr">Œuvre numérique / interactive</span><span data-lang="zh">数字 / 互动作品</span></p>
+          <div class="work-info">
+            <p data-lang="en" class="show">Add medium, materials and year.</p>
+            <p data-lang="fr">Ajoutez médium, matériaux et année.</p>
+            <p data-lang="zh">补充媒介、材料与年份。</p>
+          </div>
+          <div class="work-desc">
+            <p data-lang="en" class="show">Short description of Find Me.</p>
+            <p data-lang="fr">Courte description de Find Me.</p>
+            <p data-lang="zh">《Find Me》的简短介绍。</p>
+          </div>
+          <div class="work-gallery">
+            <img src="images/find-me-1.jpg" alt="" />
+            <img src="images/find-me-2.jpg" alt="" />
+            <img src="images/find-me-3.jpg" alt="" />
+          </div>
+        </article>
+
+        <article class="work-detail" id="work-son-reve">
+          <h2 class="work-title">Son Rêve</h2>
+          <p class="work-year">2025 · 5′21 · ENSA Bourges · Video installation</p>
+          <div class="work-info">
+            <p><span data-lang="en" class="show">Video projection, mirror, white pedestal · Original synthesizer composition</span><span data-lang="fr">Projection vidéo, miroir, socle blanc · Composition originale au synthétiseur</span><span data-lang="zh">视频投影、镜子、白色基座 · 原创合成器作曲</span></p>
+          </div>
+          <div class="work-desc">
+            <p data-lang="en" class="show">Video installation about a girl’s nightmare, caught between colour and black-and-white dreams, where reality and dream blur. Tangled threads, a hidden key, a clock without hands and hair on the mirror precipitate her toward disordered time and a fissure of the self.</p>
+            <p data-lang="fr">Installation vidéo sur le cauchemar d’une fille, entre rêves en couleur et en noir et blanc, où réalité et rêve se confondent. Fils emmêlés, clé cachée, horloge sans aiguilles et cheveux sur le miroir la précipitent vers un temps déréglé et une fissure du moi.</p>
+            <p data-lang="zh">关于女孩噩梦的影像装置，游走于彩色与黑白梦境之间，现实与梦境混淆。纠缠的线、隐藏的钥匙、没有指针的钟与镜子上的头发，将她推向紊乱的时间与自我的裂缝。</p>
+          </div>
+          <div class="work-gallery">
+            <img src="images/son-reve-1.jpg" alt="" />
+            <img src="images/son-reve-2.jpg" alt="" />
+            <img src="images/son-reve-3.jpg" alt="" />
+          </div>
+        </article>
+
+        <article class="work-detail" id="work-un-dos-tres">
+          <h2 class="work-title">Un Dos Tres</h2>
+          <p class="work-year"><span data-lang="en" class="show">Film</span><span data-lang="fr">Film</span><span data-lang="zh">影像</span></p>
+          <div class="work-info">
+            <p data-lang="en" class="show">Add duration, year and medium.</p>
+            <p data-lang="fr">Ajoutez durée, année et médium.</p>
+            <p data-lang="zh">补充时长、年份与媒介。</p>
+          </div>
+          <div class="work-desc">
+            <p data-lang="en" class="show">Short description of Un Dos Tres.</p>
+            <p data-lang="fr">Courte description d’Un Dos Tres.</p>
+            <p data-lang="zh">《Un Dos Tres》的简短介绍。</p>
+          </div>
+          <div class="work-gallery">
+            <img src="images/un-dos-tres-1.jpg" alt="" />
+            <img src="images/un-dos-tres-2.jpg" alt="" />
+            <img src="images/un-dos-tres-3.jpg" alt="" />
+          </div>
+        </article>
+
+        <article class="work-detail" id="work-film-poetic">
+          <h2 class="work-title">Film Poetic</h2>
+          <p class="work-year"><span data-lang="en" class="show">Film</span><span data-lang="fr">Film</span><span data-lang="zh">影像</span></p>
+          <div class="work-info">
+            <p data-lang="en" class="show">Add duration, year and medium.</p>
+            <p data-lang="fr">Ajoutez durée, année et médium.</p>
+            <p data-lang="zh">补充时长、年份与媒介。</p>
+          </div>
+          <div class="work-desc">
+            <p data-lang="en" class="show">Short description of Film Poetic.</p>
+            <p data-lang="fr">Courte description de Film Poetic.</p>
+            <p data-lang="zh">《Film Poetic》的简短介绍。</p>
+          </div>
+          <div class="work-gallery">
+            <img src="images/film-poetic-1.jpg" alt="" />
+            <img src="images/film-poetic-2.jpg" alt="" />
+            <img src="images/film-poetic-3.jpg" alt="" />
           </div>
         </article>
       </div>
     </section>
 
-    <!-- CV -->
-    <section id="cv" class="section">
-      <div class="cv-block">
-        <h2>
-          <span data-lang="en" class="show">Note of intention</span>
-          <span data-lang="fr">Note d’intention</span>
-          <span data-lang="zh">创作自述</span>
-        </h2>
+    <section id="bio" class="section">
+      <p class="bio-name">TAN Zeyingzi</p>
+      <p class="bio-meta">b. 1996, Guiyang, China<br />Lives and works in Bourges, France</p>
+
+      <div class="bio-block">
+        <h2><span data-lang="en" class="show">Note of intention</span><span data-lang="fr">Note d’intention</span><span data-lang="zh">创作自述</span></h2>
         <div class="note-text">
           <p data-lang="en" class="show">My work explores the zones of friction between sculptural costume, sound performance and image. Through a multidisciplinary approach, I am less interested in traditional narration than in the creation of perceptual experiences in which the spectator is immersed in a physical and emotional environment.</p>
           <p data-lang="en" class="show">In my textile research, the garment acts as a second skin or a material constraint: it sculpts the gesture, slows the movement and transforms the presence of the body in space. At the same time, my live electronic compositions and visual installations work on curves of energy, rhythm and the contrast between formal mastery and organic chaos.</p>
-          <p data-lang="en" class="show">Whether costume creation, video or stage photography, my practice rests on the direct experimentation of materials and the search for a raw sensorial accuracy.</p>
-          <p data-lang="en" class="show">My work consists in building worlds that the spectator can enter, feel and experiment other ways of inhabiting the real.</p>
-
+          <p data-lang="en" class="show">Whether costume creation, video or stage photography, my practice rests on the direct experimentation of materials and the search for a raw sensorial accuracy. My work consists in building worlds that the spectator can enter, feel and experiment other ways of inhabiting the real.</p>
           <p data-lang="fr">Mon travail explore les zones de friction entre le costume sculptural, la performance sonore et l’image. À travers une approche pluridisciplinaire, je m’intéresse moins à la narration traditionnelle qu’à la création d’expériences perceptives où le spectateur est immergé dans un environnement physique et émotionnel.</p>
           <p data-lang="fr">Dans ma recherche textile, le vêtement agit comme une seconde peau ou une contrainte matérielle : il sculpte le geste, ralentit le mouvement et transforme la présence du corps dans l’espace. Parallèlement, mes compositions électroniques live et mes installations visuelles travaillent sur les courbes d’énergie, le rythme et le contraste entre maîtrise formelle et chaos organique.</p>
-          <p data-lang="fr">Qu’il s’agisse de création de costumes, de réalisation vidéo ou de photographie de plateau, ma démarche repose sur l’expérimentation directe des matériaux et la recherche d’une justesse sensorielle brute.</p>
-          <p data-lang="fr">Mon travail consiste à construire des mondes dans lesquels le spectateur peut entrer, ressentir et expérimenter d’autres manières d’habiter le réel.</p>
-
+          <p data-lang="fr">Qu’il s’agisse de création de costumes, de réalisation vidéo ou de photographie de plateau, ma démarche repose sur l’expérimentation directe des matériaux et la recherche d’une justesse sensorielle brute. Mon travail consiste à construire des mondes dans lesquels le spectateur peut entrer, ressentir et expérimenter d’autres manières d’habiter le réel.</p>
           <p data-lang="zh">我的创作探索雕塑服装、声音表演与图像之间的摩擦地带。通过跨学科方法，我更关注的不是传统叙事，而是创造感知体验，让观众沉浸在物理与情感的环境中。</p>
           <p data-lang="zh">在纺织研究中，服装如第二层皮肤或物质约束：它雕塑姿态、放缓动作，改变身体在空间中的存在。同时，我的现场电子作曲与视觉装置围绕能量曲线、节奏，以及形式掌控与有机混沌之间的对比展开。</p>
-          <p data-lang="zh">无论是服装创作、影像还是舞台摄影，我的实践都建立在对材料的直接实验与对原始感官准确性的追求之上。</p>
-          <p data-lang="zh">我的工作是构建世界，让观众可以进入其中，感受并体验另一种栖居于真实的方式。</p>
+          <p data-lang="zh">无论是服装创作、影像还是舞台摄影，我的实践都建立在对材料的直接实验与对原始感官准确性的追求之上。我的工作是构建世界，让观众可以进入其中，感受并体验另一种栖居于真实的方式。</p>
         </div>
       </div>
 
-      <div class="cv-block">
-        <h2>
-          <span data-lang="en" class="show">Selected experiences</span>
-          <span data-lang="fr">Expériences sélectionnées</span>
-          <span data-lang="zh">主要经历</span>
-        </h2>
-        <ul class="cv-list">
-          <li><span class="year">2026</span> Art résidence Haruna, Japan</li>
-          <li><span class="year">2026</span> Les Intrigantes — collective textile exhibition, Château d’eau, Bourges</li>
-          <li><span class="year">2025</span> O (Performance), Antre Peaux, Bourges</li>
-          <li><span class="year">2025</span> Autotune (group concert), ENSA Bourges</li>
-          <li><span class="year">2025–26</span> Production & assistance — Film flamme (Marseille), Antre peaux</li>
-          <li><span class="year">2025</span> Assistant post-production — <em>Madame Bernard</em>, S16mm</li>
-          <li><span class="year">2025</span> Documentary Animation Intern, Maya Gering, Paris</li>
-          <li><span class="year">2023–24</span> Independent photographer, China</li>
-          <li><span class="year">2023–24</span> Actress, Troupe de Théâtre Ye, China</li>
-          <li><span class="year">2021–22</span> Theatre director, Beijing Daxiang Chuanqi Culture Development Co.</li>
-          <li><span class="year">2020–21</span> Drama teacher, Helen O’Grady Drama Academy, China</li>
+      <div class="bio-block">
+        <h2><span data-lang="en" class="show">Education</span><span data-lang="fr">Formation</span><span data-lang="zh">教育</span></h2>
+        <ul class="bio-list">
+          <li><span class="year">2024–</span><span>DNA, Arts Plastiques — École Nationale Supérieure d’Art, Bourges</span></li>
+          <li><span class="year">2025–26</span><span><span data-lang="en" class="show">Composition / Electroacoustic Music — Conservatoire de Bourges</span><span data-lang="fr">Composition / Musique électroacoustique — Conservatoire de Bourges</span><span data-lang="zh">作曲 / 电声音乐 — 布尔日音乐学院</span></span></li>
+          <li><span class="year">2015–19</span><span><span data-lang="en" class="show">Bachelor Degree in English Literature — Hunan University of Science and Technology, China</span><span data-lang="fr">Licence en littérature anglaise — Hunan University of Science and Technology, Chine</span><span data-lang="zh">英语文学学士 — 湖南科技大学，中国</span></span></li>
         </ul>
       </div>
 
-      <div class="cv-block">
-        <h2>
-          <span data-lang="en" class="show">Education</span>
-          <span data-lang="fr">Formation</span>
-          <span data-lang="zh">教育</span>
-        </h2>
-        <ul class="cv-list">
-          <li><span class="year">2024–</span> DNA, Arts Plastiques — École Nationale Supérieure d’Art, Bourges</li>
-          <li><span class="year">2025–26</span> Composition / Musique électroacoustique — Conservatoire de Bourges</li>
-          <li><span class="year">2015–19</span> Bachelor of Arts in English — Hunan University of Science and Technology, China</li>
+      <div class="bio-block">
+        <h2><span data-lang="en" class="show">Performance</span><span data-lang="fr">Performance</span><span data-lang="zh">表演</span></h2>
+        <ul class="bio-list">
+          <li><span class="year">2026</span><span>Après…Après? — ENSA Bourges</span></li>
+          <li><span class="year">2026</span><span>Mon Aphasie — Château d’Eau, Bourges</span></li>
+          <li><span class="year">2025</span><span>O — Antre Peaux, Bourges</span></li>
+          <li><span class="year">2025</span><span>Autotune (group concert) — ENSA Bourges</span></li>
+          <li><span class="year">2026</span><span><span data-lang="en" class="show">Live set — Temporary Occupants (group exhibition), Haruna, Japan</span><span data-lang="fr">Live set — Temporary Occupants (exposition collective), Haruna, Japon</span><span data-lang="zh">Live set — Temporary Occupants（集体展），榛名，日本</span></span></li>
         </ul>
       </div>
 
-      <div class="cv-block">
-        <h2>
-          <span data-lang="en" class="show">Skills</span>
-          <span data-lang="fr">Compétences</span>
-          <span data-lang="zh">技能</span>
-        </h2>
-        <p style="font-size:0.95rem;color:var(--text)">TouchDesigner · Blender · DaVinci Resolve · Photoshop · Ableton Live</p>
+      <div class="bio-block">
+        <h2><span data-lang="en" class="show">Exhibition</span><span data-lang="fr">Exposition</span><span data-lang="zh">展览</span></h2>
+        <ul class="bio-list">
+          <li><span class="year">2026</span><span><span data-lang="en" class="show">Temporary Occupants — group exhibition (live set, textile, painting), Haruna, Japan</span><span data-lang="fr">Temporary Occupants — exposition collective (live set, textile, peinture), Haruna, Japon</span><span data-lang="zh">Temporary Occupants — 集体展（live set、纺织、绘画），榛名，日本</span></span></li>
+          <li><span class="year">2026</span><span><span data-lang="en" class="show">Les Intrigantes — collective textile exhibition, Château d’eau – Château d’art, Bourges</span><span data-lang="fr">Les Intrigantes — exposition collective textile, Château d’eau – Château d’art, Bourges</span><span data-lang="zh">Les Intrigantes — 集体纺织展，Château d’eau，布尔日</span></span></li>
+        </ul>
       </div>
 
-      <div class="cv-block">
-        <h2>
-          <span data-lang="en" class="show">Languages</span>
-          <span data-lang="fr">Langues</span>
-          <span data-lang="zh">语言</span>
-        </h2>
-        <dl class="cv-grid">
-          <dt><span data-lang="en" class="show">Chinese</span><span data-lang="fr">Chinois</span><span data-lang="zh">中文</span></dt>
-          <dd><span data-lang="en" class="show">Native</span><span data-lang="fr">Langue maternelle</span><span data-lang="zh">母语</span></dd>
-          <dt><span data-lang="en" class="show">English</span><span data-lang="fr">Anglais</span><span data-lang="zh">英语</span></dt>
-          <dd>C1</dd>
-          <dt><span data-lang="en" class="show">French</span><span data-lang="fr">Français</span><span data-lang="zh">法语</span></dt>
-          <dd>B2</dd>
-        </dl>
+      <div class="bio-block">
+        <h2><span data-lang="en" class="show">Residencies & Collaborations</span><span data-lang="fr">Résidences & Collaborations</span><span data-lang="zh">驻地与合作</span></h2>
+        <ul class="bio-list">
+          <li><span class="year">2026</span><span><span data-lang="en" class="show">Artist residency — Haruna, Japan (1 Jul – 21 Aug 2026)</span><span data-lang="fr">Résidence d’artiste — Haruna, Japon (1 jul – 21 août 2026)</span><span data-lang="zh">艺术驻地 — 榛名，日本（2026.7.1–8.21）</span></span></li>
+          <li><span class="year">2026</span><span><span data-lang="en" class="show">Visual mapping — Bourges World Heritage Day 2028 project, ENSA Bourges workshop, with Vanessa Fanuele and Ludovic Burczykowski</span><span data-lang="fr">Mapping visuel — projet Journées du patrimoine mondial de Bourges 2028, atelier ENSA Bourges, avec Vanessa Fanuele et Ludovic Burczykowski</span><span data-lang="zh">视觉映射 — 布尔日世界遗产日 2028 项目，ENSA Bourges 工作坊，与 Vanessa Fanuele、Ludovic Burczykowski 合作</span></span></li>
+          <li><span class="year">2025–26</span><span><span data-lang="en" class="show">Production & creation assistance — Film flamme (Marseille), Antre peaux, Bourges</span><span data-lang="fr">Production et aide à la création — Film flamme (Marseille), Antre peaux, Bourges</span><span data-lang="zh">制作与创作协助 — Film flamme（马赛），Antre peaux，布尔日</span></span></li>
+          <li><span class="year">2025</span><span><span data-lang="en" class="show">Post-production assistant — Madame Bernard (S16mm), Caroline Delaporte & Frédéric Valabrègue</span><span data-lang="fr">Assistante en post-production — Madame Bernard (S16mm), Caroline Delaporte & Frédéric Valabrègue</span><span data-lang="zh">后期制作助理 — 《Madame Bernard》（S16mm），Caroline Delaporte & Frédéric Valabrègue</span></span></li>
+          <li><span class="year">2025</span><span><span data-lang="en" class="show">Documentary Animation Intern — Maya Gering, Paris</span><span data-lang="fr">Stage d’animation documentaire — Maya Gering, Paris</span><span data-lang="zh">纪录动画实习 — Maya Gering，巴黎</span></span></li>
+        </ul>
       </div>
     </section>
 
-    <!-- CONTACT -->
     <section id="contact" class="section">
-      <h2 class="contact-title">
-        <span data-lang="en" class="show">Contact</span>
-        <span data-lang="fr">Contact</span>
-        <span data-lang="zh">联系</span>
-      </h2>
-      <div class="contact-item">
-        <div class="contact-label">Email</div>
-        <a class="contact-value" href="mailto:tan.zeyingzi@outlook.com">tan.zeyingzi@outlook.com</a>
-      </div>
-      <div class="contact-item">
-        <div class="contact-label">
-          <span data-lang="en" class="show">Phone</span>
-          <span data-lang="fr">Téléphone</span>
-          <span data-lang="zh">电话</span>
+      <h2 class="contact-title"><span data-lang="en" class="show">Contact</span><span data-lang="fr">Contact</span><span data-lang="zh">联系</span></h2>
+      <div class="contact-row">
+        <a class="contact-icon" href="mailto:tan.zeyingzi@outlook.com" aria-label="Email">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        </a>
+        <div>
+          <div class="contact-label">Email</div>
+          <a class="contact-value" href="mailto:tan.zeyingzi@outlook.com">tan.zeyingzi@outlook.com</a>
         </div>
-        <a class="contact-value" href="tel:+33759588635">(+33) 07 59 58 86 35</a>
       </div>
-      <div class="contact-item">
-        <div class="contact-label">
-          <span data-lang="en" class="show">Address</span>
-          <span data-lang="fr">Adresse</span>
-          <span data-lang="zh">地址</span>
+      <div class="contact-row">
+        <a class="contact-icon" href="https://www.instagram.com/innzi_tan/" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.9.2 2.3.4.6.2 1 .5 1.4.9.5.4.7.9.9 1.4.2.5.4 1.2.4 2.3.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.2 1.9-.4 2.3-.2.6-.5 1-.9 1.4-.4.5-.9.7-1.4.9-.5.2-1.2.4-2.3.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.9-.2-2.3-.4-.6-.2-1-.5-1.4-.9-.5-.4-.7-.9-.9-1.4-.2-.5-.4-1.2-.4-2.3-.1-1.3-.1-1.7-.1-4.9s0-3.6.1-4.9c.1-1.2.2-1.9.4-2.3.2-.6.5-1 .9-1.4.4-.5.9-.7 1.4-.9.5-.2 1.2-.4 2.3-.4C8.4 2.2 8.8 2.2 12 2.2m0-2.2C8.7 0 8.3 0 7 0 5.7.1 4.8.3 4 0.6c-.8.3-1.5.7-2.2 1.4C1.1 2.7.7 3.4.4 4.2.1 5 0 5.9 0 7.2 0 8.5 0 8.9 0 12s0 3.5.1 4.8c.1 1.3.3 2.2.6 3 .3.8.7 1.5 1.4 2.2.7.7 1.4 1.1 2.2 1.4.8.3 1.7.5 3 .6 1.3.1 1.7.1 4.8.1s3.5 0 4.8-.1c1.3-.1 2.2-.3 3-.6.8-.3 1.5-.7 2.2-1.4.7-.7 1.1-1.4 1.4-2.2.3-.8.5-1.7.6-3 .1-1.3.1-1.7.1-4.8s0-3.5-.1-4.8c-.1-1.3-.3-2.2-.6-3-.3-.8-.7-1.5-1.4-2.2C20.3.7 19.6.3 18.8 0 18 .1 17.1 0 15.8 0 14.5 0 14.1 0 12 0z"/><path d="M12 5.8A6.2 6.2 0 1 0 12 18.2 6.2 6.2 0 1 0 12 5.8zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-10.8a1.4 1.4 0 1 1-2.9 0 1.4 1.4 0 0 1 2.9 0z"/></svg>
+        </a>
+        <div>
+          <div class="contact-label">Instagram</div>
+          <a class="contact-value" href="https://www.instagram.com/innzi_tan/" target="_blank" rel="noopener">@innzi_tan</a>
         </div>
-        <div class="contact-value">5 Place George Sand, Bourges 18000</div>
+      </div>
+      <div class="contact-row">
+        <a class="contact-icon" href="https://soundcloud.com/ying-zi-innzi" target="_blank" rel="noopener" aria-label="SoundCloud">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.6 16.4h-.2V8.8c0-.3-.1-.6-.3-.8-.4-.4-1-.4-1.4 0-.2.2-.3.5-.3.8v7.6h-.2c-1.5 0-2.7 1.2-2.7 2.7S7.7 22 9.2 22h8.3c2.1 0 3.9-1.7 3.9-3.9 0-2-1.5-3.6-3.4-3.8-.5-2.5-2.7-4.4-5.3-4.4-.5 0-1 .1-1.5.2v5.3c0 .4.3.7.7.7h.1c.4 0 .7-.3.7-.7V8.3c.5-.1 1-.2 1.5-.2 2.1 0 3.9 1.4 4.5 3.4.2 0 .3-.1.5-.1 1.5 0 2.8 1.2 2.8 2.8 0 1.5-1.2 2.8-2.8 2.8H11.6z"/></svg>
+        </a>
+        <div>
+          <div class="contact-label">SoundCloud</div>
+          <a class="contact-value" href="https://soundcloud.com/ying-zi-innzi" target="_blank" rel="noopener">Ïnnzi</a>
+        </div>
       </div>
     </section>
-
   </div>
 
   <script>
@@ -823,6 +1014,8 @@
       const workLinks = document.querySelectorAll("[data-work]");
       const workDetails = document.querySelectorAll(".work-detail");
       const workPlaceholder = document.getElementById("work-placeholder");
+      let currentSection = "home";
+      let transitioning = false;
 
       function setLanguage(lang) {
         document.querySelectorAll("[data-lang]").forEach((el) => {
@@ -839,16 +1032,35 @@
       });
 
       function showSection(id) {
-        sections.forEach((sec) => sec.classList.toggle("active", sec.id === id));
-        document.querySelectorAll(".nav-main a").forEach((a) => {
-          a.classList.toggle("active", a.getAttribute("data-section") === id);
-        });
-        if (id !== "work") {
-          workDetails.forEach((d) => d.classList.remove("active"));
-          if (workPlaceholder) workPlaceholder.style.display = "";
-          workLinks.forEach((l) => l.classList.remove("active"));
+        if (transitioning || id === currentSection) return;
+        transitioning = true;
+        const current = document.getElementById(currentSection);
+        const next = document.getElementById(id);
+        if (!next) { transitioning = false; return; }
+        if (current) {
+          current.classList.add("leaving");
+          current.classList.remove("active");
         }
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        setTimeout(() => {
+          if (current) {
+            current.classList.remove("leaving");
+            current.style.display = "none";
+          }
+          next.style.display = id === "work" ? "flex" : "block";
+          void next.offsetWidth;
+          next.classList.add("active");
+          document.querySelectorAll(".nav-main a").forEach((a) => {
+            a.classList.toggle("active", a.getAttribute("data-section") === id);
+          });
+          if (id !== "work") {
+            workDetails.forEach((d) => d.classList.remove("active"));
+            if (workPlaceholder) workPlaceholder.style.display = "";
+            workLinks.forEach((l) => l.classList.remove("active"));
+          }
+          currentSection = id;
+          window.scrollTo({ top: 0, behavior: "instant" });
+          transitioning = false;
+        }, 280);
       }
 
       navLinks.forEach((link) => {
@@ -877,8 +1089,12 @@
 
       function handleHash() {
         const hash = window.location.hash.replace("#", "");
-        if (hash && document.getElementById(hash)) showSection(hash);
-        else showSection("home");
+        if (hash && document.getElementById(hash)) {
+          if (hash !== currentSection) showSection(hash);
+        } else {
+          currentSection = "home";
+          document.getElementById("home").classList.add("active");
+        }
       }
 
       window.addEventListener("hashchange", handleHash);
