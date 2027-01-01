@@ -204,6 +204,126 @@
       letter-spacing: 0.18em;
       text-transform: uppercase;
     }
+
+    .work-intro {
+      max-width: 520px;
+      text-align: left;
+      margin: 2rem auto 0 0;
+    }
+    .work-intro p {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: var(--text);
+      margin-bottom: 1.15rem;
+      letter-spacing: 0.01em;
+    }
+    .work-placeholder {
+      display: block;
+      height: auto;
+      min-height: 40vh;
+      padding: 1rem 0 3rem;
+      text-align: left;
+      letter-spacing: normal;
+      text-transform: none;
+      color: var(--text);
+    }
+    .work-hero-img {
+      margin: 0 0 1.4rem;
+      max-width: 720px;
+    }
+    .work-hero-img img {
+      width: 100%;
+      height: auto;
+      max-height: 70vh;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      display: block;
+      background: #060a14;
+    }
+    .gallery-scroll-row {
+      display: flex;
+      gap: 0.6rem;
+      overflow-x: auto;
+      padding-bottom: 0.6rem;
+      margin-bottom: 2rem;
+      scroll-snap-type: x mandatory;
+    }
+    .gallery-scroll-row img {
+      flex: 0 0 auto;
+      width: 140px;
+      height: 100px;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      scroll-snap-align: start;
+      background: #060a14;
+    }
+    .gallery-scroll-row::-webkit-scrollbar { height: 3px; }
+    .gallery-scroll-row::-webkit-scrollbar-thumb { background: var(--metal); }
+    .gallery-label {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--metal);
+      margin: 0.5rem 0 0.8rem;
+    }
+    .gallery-squares {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.7rem;
+      max-width: 640px;
+      margin-bottom: 2rem;
+    }
+    .gallery-squares img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      background: #060a14;
+      display: block;
+    }
+    .gallery-row-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.6rem;
+      max-width: 720px;
+      margin-top: 1.2rem;
+    }
+    .gallery-row-4 img {
+      width: 100%;
+      aspect-ratio: 2/3;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      background: #060a14;
+    }
+    .video-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.8rem;
+      max-width: 720px;
+      margin-bottom: 1.2rem;
+    }
+    .video-embed.half { max-width: none; margin-bottom: 0; }
+    .audio-list { margin: 1rem 0 2rem; max-width: 560px; }
+    .audio-item {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 0.8rem;
+    }
+    .audio-item audio { flex: 1; height: 36px; }
+    .audio-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      color: var(--silver-dim);
+      min-width: 1.5rem;
+    }
+    @media (max-width: 700px) {
+      .gallery-squares { grid-template-columns: repeat(2, 1fr); }
+      .gallery-row-4 { grid-template-columns: repeat(2, 1fr); }
+      .video-row { grid-template-columns: 1fr; }
+    }
+
     .work-detail {
       display: none;
       max-width: 720px;
@@ -490,11 +610,11 @@
       <aside class="work-sidebar">
         <div class="work-cat"><span data-lang="en" class="show">Sound</span><span data-lang="fr">Son</span><span data-lang="zh">声音</span></div>
         <ul class="work-list">
-          <li><a href="#" data-work="live-set">Live Set</a></li>
           <li><a href="#" data-work="night-ferry"><span data-lang="en" class="show">Night Ferry</span><span data-lang="fr">Night Ferry</span><span data-lang="zh">夜航船</span></a></li>
           <li><a href="#" data-work="a-door">A Door, And Welcome</a></li>
           <li><a href="#" data-work="never-ask-ii">I Never Ask as Much But A Thousand Time II</a></li>
-          <li><a href="#" data-work="soundcloud"><span data-lang="en" class="show">SoundCloud / Releases</span><span data-lang="fr">SoundCloud / Sorties</span><span data-lang="zh">SoundCloud / 发行</span></a></li>
+          <li><a href="#" data-work="live-set">Live Set</a></li>
+          <li><a href="#" data-work="composition"><span data-lang="en" class="show">Composition</span><span data-lang="fr">Composition</span><span data-lang="zh">作曲</span></a></li>
         </ul>
         <div class="work-cat"><span data-lang="en" class="show">Performance</span><span data-lang="fr">Performance</span><span data-lang="zh">表演</span></div>
         <ul class="work-list">
@@ -526,9 +646,17 @@
 
       <div class="work-main">
         <div class="work-placeholder" id="work-placeholder">
-          <span data-lang="en" class="show">Select a work →</span>
-          <span data-lang="fr">Sélectionnez une œuvre →</span>
-          <span data-lang="zh">选择作品 →</span>
+          <div class="work-intro">
+            <p data-lang="en" class="show">My work explores the zones of friction between sculptural costume, sound performance and image. Through a multidisciplinary approach, I am less interested in traditional narration than in the creation of perceptual experiences in which the spectator is immersed in a physical and emotional environment.</p>
+            <p data-lang="en" class="show">In my textile research, the garment acts as a second skin or a material constraint: it sculpts the gesture, slows the movement and transforms the presence of the body in space. At the same time, my live electronic compositions and visual installations work on curves of energy, rhythm and the contrast between formal mastery and organic chaos.</p>
+            <p data-lang="en" class="show">Whether costume creation, video or stage photography, my practice rests on the direct experimentation of materials and the search for a raw sensorial accuracy. My work consists in building worlds that the spectator can enter, feel and experiment other ways of inhabiting the real.</p>
+            <p data-lang="fr">Mon travail explore les zones de friction entre le costume sculptural, la performance sonore et l’image. À travers une approche pluridisciplinaire, je m’intéresse moins à la narration traditionnelle qu’à la création d’expériences perceptives où le spectateur est immergé dans un environnement physique et émotionnel.</p>
+            <p data-lang="fr">Dans ma recherche textile, le vêtement agit comme une seconde peau ou une contrainte matérielle : il sculpte le geste, ralentit le mouvement et transforme la présence du corps dans l’espace. Parallèlement, mes compositions électroniques live et mes installations visuelles travaillent sur les courbes d’énergie, le rythme et le contraste entre maîtrise formelle et chaos organique.</p>
+            <p data-lang="fr">Qu’il s’agisse de création de costumes, de réalisation vidéo ou de photographie de plateau, ma démarche repose sur l’expérimentation directe des matériaux et la recherche d’une justesse sensorielle brute. Mon travail consiste à construire des mondes dans lesquels le spectateur peut entrer, ressentir et expérimenter d’autres manières d’habiter le réel.</p>
+            <p data-lang="zh">我的创作探索雕塑服装、声音表演与图像之间的摩擦地带。通过跨学科方法，我更关注的不是传统叙事，而是创造感知体验，让观众沉浸在物理与情感的环境中。</p>
+            <p data-lang="zh">在纺织研究中，服装如第二层皮肤或物质约束：它雕塑姿态、放缓动作，改变身体在空间中的存在。同时，我的现场电子作曲与视觉装置围绕能量曲线、节奏，以及形式掌控与有机混沌之间的对比展开。</p>
+            <p data-lang="zh">无论是服装创作、影像还是舞台摄影，我的实践都建立在对材料的直接实验与对原始感官准确性的追求之上。我的工作是构建世界，让观众可以进入其中，感受并体验另一种栖居于真实的方式。</p>
+          </div>
         </div>
 
         <article class="work-detail" id="work-live-set">
@@ -556,16 +684,16 @@
 
         <article class="work-detail" id="work-night-ferry">
           <h2 class="work-title"><span data-lang="en" class="show">Night Ferry</span><span data-lang="fr">Night Ferry</span><span data-lang="zh">夜航船</span></h2>
-          <p class="work-year"><span data-lang="en" class="show">Music / composition</span><span data-lang="fr">Musique / composition</span><span data-lang="zh">音乐 / 作曲</span></p>
+          <p class="work-year">2026 · <span data-lang="en" class="show">Music / composition</span><span data-lang="fr">Musique / composition</span><span data-lang="zh">音乐 / 作曲</span></p>
           <div class="work-info">
             <p data-lang="en" class="show">Original music work.</p>
             <p data-lang="fr">Œuvre musicale originale.</p>
             <p data-lang="zh">原创音乐作品。</p>
           </div>
           <div class="work-desc">
-            <p data-lang="en" class="show">Short description of Night Ferry. Link to SoundCloud / Spotify when ready.</p>
-            <p data-lang="fr">Courte description de Night Ferry.</p>
-            <p data-lang="zh">《夜航船》的简短介绍。整理好后可添加 SoundCloud / Spotify 链接。</p>
+            <p data-lang="en" class="show">A sound drift without landmarks, in the penumbra of the night.</p>
+            <p data-lang="fr">Une dérive sonore sans repères, dans la pénombre de la nuit.</p>
+            <p data-lang="zh">一次没有坐标的声音漂流，在夜的微光里。</p>
           </div>
           <div class="external-links">
             <a href="https://soundcloud.com/ying-zi-innzi" target="_blank" rel="noopener">SoundCloud</a>
@@ -579,30 +707,21 @@
 
         <article class="work-detail" id="work-a-door">
           <h2 class="work-title">A Door, And Welcome</h2>
-          <p class="work-year"><span data-lang="en" class="show">Music + text · radio works</span><span data-lang="fr">Musique + texte · œuvres radiophoniques</span><span data-lang="zh">音乐 + 文本 · 电台作品</span></p>
+          <p class="work-year">2026 · <span data-lang="en" class="show">Radiophonic creation</span><span data-lang="fr">Création radiophonique</span><span data-lang="zh">电台创作</span></p>
           <div class="work-info">
-            <p data-lang="en" class="show">Music works with accompanying texts. Radio pieces and three longer texts.</p>
-            <p data-lang="fr">Œuvres musicales accompagnées de textes. Pièces radiophoniques et trois textes longs.</p>
-            <p data-lang="zh">带文本的音乐作品。电台作品与三篇长文。</p>
+            <p data-lang="en" class="show">Collective radiophonic creation · essays, prose poems and sound landscapes</p>
+            <p data-lang="fr">Création radiophonique collective · essais, poèmes en prose et paysages sonores</p>
+            <p data-lang="zh">集体电台创作 · 随笔、散文诗与声音景观</p>
           </div>
           <div class="work-desc">
-            <p data-lang="en" class="show">Replace the placeholder texts below with your three full texts.</p>
-            <p data-lang="fr">Remplacez les textes ci-dessous par vos trois textes complets.</p>
-            <p data-lang="zh">请将下方占位文本替换为你的三篇完整文章。</p>
+            <p data-lang="en" class="show">A Door, And Welcome is a collective radiophonic creation where essays, prose poems and sound landscapes intertwine. The texts open onto fragments of the everyday, close to a private journal, before drifting little by little off their trajectory through association and floating. Through the layering of read voices and sonic strata, the border between the real and fiction softens. A door left ajar, inviting the listener to cross the threshold of a listening space suspended between ordinary memory and the imaginary.</p>
+            <p data-lang="fr">A Door, And Welcome est une création radiophonique collective où s’entrelacent essais, poèmes en prose et paysages sonores. Les textes s’ouvrent sur des fragments du quotidien, proches du journal intime, avant de dériver peu à peu hors de leur trajectoire par le jeu des associations et de la flottaison. À travers la superposition des voix lues et des strates sonores, la frontière entre le réel et la fiction s’efface en douceur. Une porte entrouverte, qui invite l’auditeur à franchir le seuil d’un espace d’écoute suspendu entre mémoire ordinaire et imaginaire.</p>
+            <p data-lang="zh">《A Door, And Welcome》是集体电台创作，随笔、散文诗与声音景观交织。文本从接近日记的日常碎片出发，经由联想与漂浮渐渐偏离轨迹。朗读的声音与声音层叠在一起，现实与虚构的边界悄然消融。一扇半开的门，邀请听者跨入悬于普通记忆与想象之间的聆听空间。</p>
           </div>
-          <div class="work-longtext">
-            <h4><span data-lang="en" class="show">Text I</span><span data-lang="fr">Texte I</span><span data-lang="zh">文本一</span></h4>
-            <p data-lang="en" class="show">Paste the first long text here. The layout keeps generous line-height and measured width so the text stays readable and sharp against the dark ground.</p>
-            <p data-lang="fr">Collez ici le premier texte long.</p>
-            <p data-lang="zh">在此粘贴第一篇长文。排版保留充足行距与适中行宽。</p>
-            <h4><span data-lang="en" class="show">Text II</span><span data-lang="fr">Texte II</span><span data-lang="zh">文本二</span></h4>
-            <p data-lang="en" class="show">Paste the second long text here.</p>
-            <p data-lang="fr">Collez ici le deuxième texte long.</p>
-            <p data-lang="zh">在此粘贴第二篇长文。</p>
-            <h4><span data-lang="en" class="show">Text III</span><span data-lang="fr">Texte III</span><span data-lang="zh">文本三</span></h4>
-            <p data-lang="en" class="show">Paste the third long text here.</p>
-            <p data-lang="fr">Collez ici le troisième texte long.</p>
-            <p data-lang="zh">在此粘贴第三篇长文。</p>
+          <div class="audio-list">
+            <div class="audio-item"><audio controls src="audio/a-door-1.mp3"></audio><span class="audio-label">01</span></div>
+            <div class="audio-item"><audio controls src="audio/a-door-2.mp3"></audio><span class="audio-label">02</span></div>
+            <div class="audio-item"><audio controls src="audio/a-door-3.mp3"></audio><span class="audio-label">03</span></div>
           </div>
           <div class="work-gallery">
             <img src="images/a-door-1.jpg" alt="" />
@@ -613,16 +732,17 @@
 
         <article class="work-detail" id="work-never-ask-ii">
           <h2 class="work-title">I Never Ask as Much But A Thousand Time II</h2>
-          <p class="work-year"><span data-lang="en" class="show">Sound work</span><span data-lang="fr">Œuvre sonore</span><span data-lang="zh">声音作品</span></p>
+          <p class="work-year">2025–2026 · <span data-lang="en" class="show">Interactive multimedia installation · variable dimensions</span><span data-lang="fr">Installation multimédia interactive · dimensions variables</span><span data-lang="zh">互动多媒体装置 · 尺寸可变</span></p>
           <div class="work-info">
-            <p data-lang="en" class="show">Sound piece (companion / second iteration).</p>
-            <p data-lang="fr">Pièce sonore (version / itération II).</p>
-            <p data-lang="zh">声音作品（第二版 / 迭代）。</p>
+            <p><span data-lang="en" class="show">Microphone, projection mapping, cables</span><span data-lang="fr">Microphone, projection mapping, câbles</span><span data-lang="zh">麦克风、投影映射、线缆</span></p>
           </div>
           <div class="work-desc">
-            <p data-lang="en" class="show">Short description of this sound work.</p>
-            <p data-lang="fr">Courte description de cette œuvre sonore.</p>
-            <p data-lang="zh">该声音作品的简短介绍。</p>
+            <p data-lang="en" class="show">Enter and say: What is your question? The visitor’s voice is translated into binary, projected as flowing forms and rotating shapes. The sound returns with infinite delay — a question that never finds an end.</p>
+            <p data-lang="fr">Entrez et dites : Quelle est ta question ? La voix du visiteur est traduite en binaire, projetée en flux et en formes en rotation. Le son revient avec un delay infini : une question qui ne trouve jamais de fin.</p>
+            <p data-lang="zh">进入并说：你的问题是什么？访客的声音被转化为二进制，以流动与旋转的形态投影。声音以无限延迟返回——一个永远找不到尽头的问题。</p>
+          </div>
+          <div class="video-embed">
+            <iframe src="https://www.youtube.com/embed/iEscv5VFD6E" title="I Never Ask as Much But A Thousand Time II" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
           </div>
           <div class="work-gallery">
             <img src="images/never-ask-ii-1.jpg" alt="" />
@@ -631,8 +751,8 @@
           </div>
         </article>
 
-        <article class="work-detail" id="work-soundcloud">
-          <h2 class="work-title"><span data-lang="en" class="show">SoundCloud / Releases</span><span data-lang="fr">SoundCloud / Sorties</span><span data-lang="zh">SoundCloud / 发行</span></h2>
+        <article class="work-detail" id="work-composition">
+          <h2 class="work-title"><span data-lang="en" class="show">Composition</span><span data-lang="fr">Composition</span><span data-lang="zh">作曲</span></h2>
           <p class="work-year"><span data-lang="en" class="show">Ongoing · platforms in progress</span><span data-lang="fr">En cours · plateformes en préparation</span><span data-lang="zh">进行中 · 平台整理中</span></p>
           <div class="work-info">
             <p data-lang="en" class="show">Selected tracks and releases on SoundCloud and other platforms (Spotify etc. — still being organized).</p>
@@ -661,10 +781,34 @@
             <p data-lang="fr">Performance collective où corps, lumière et composition électronique originale créent un espace immersif chargé. Friction entre maîtrise formelle et chaos organique.</p>
             <p data-lang="zh">集体表演：身体、光线与原创电子声音构成充满张力的沉浸空间。形式控制与有机混沌之间的摩擦。</p>
           </div>
-          <div class="work-gallery">
-            <img src="images/apres-1.jpg" alt="" />
-            <img src="images/apres-2.jpg" alt="" />
-            <img src="images/apres-3.jpg" alt="" />
+          <div class="work-hero-img">
+            <img src="images/apres-hero.jpg" alt="" />
+          </div>
+          <div class="gallery-scroll-row" aria-label="documentation">
+            <img src="images/apres-s1.jpg" alt="" />
+            <img src="images/apres-s2.jpg" alt="" />
+            <img src="images/apres-s3.jpg" alt="" />
+            <img src="images/apres-s4.jpg" alt="" />
+            <img src="images/apres-s5.jpg" alt="" />
+            <img src="images/apres-s6.jpg" alt="" />
+            <img src="images/apres-s7.jpg" alt="" />
+            <img src="images/apres-s8.jpg" alt="" />
+            <img src="images/apres-s9.jpg" alt="" />
+          </div>
+          <p class="gallery-label"><span data-lang="en" class="show">Costumes</span><span data-lang="fr">Costumes</span><span data-lang="zh">服装</span></p>
+          <div class="gallery-squares">
+            <img src="images/apres-c1.jpg" alt="" />
+            <img src="images/apres-c2.jpg" alt="" />
+            <img src="images/apres-c3.jpg" alt="" />
+            <img src="images/apres-c4.jpg" alt="" />
+            <img src="images/apres-c5.jpg" alt="" />
+            <img src="images/apres-c6.jpg" alt="" />
+          </div>
+          <p class="gallery-label"><span data-lang="en" class="show">Props</span><span data-lang="fr">Accessoires</span><span data-lang="zh">道具</span></p>
+          <div class="gallery-squares">
+            <img src="images/apres-p1.jpg" alt="" />
+            <img src="images/apres-p2.jpg" alt="" />
+            <img src="images/apres-p3.jpg" alt="" />
           </div>
         </article>
 
@@ -674,29 +818,41 @@
           <div class="work-info">
             <p><span data-lang="en" class="show">Walking performance / textile flag / live chant</span><span data-lang="fr">Performance en marche / drapeau textile / chant en direct</span><span data-lang="zh">行走表演 / 纺织旗帜 / 现场歌唱</span></p>
             <p><span data-lang="en" class="show">Materials: white fabric, thread, clothing, fabric strips · Sound: live chant — “South Third Ring East Road” (doudou)</span><span data-lang="fr">Matériaux : tissu blanc, fil, vêtements, bandes de tissu · Son : chant en direct — « South Third Ring East Road » (doudou)</span><span data-lang="zh">材料：白布、线、衣物、布条 · 声音：现场歌唱 — 《南三环东路》（doudou）</span></p>
+            <p><span data-lang="en" class="show">Performers: Jade Moulin-Nexon, Justine Cuenot, Joan Nguyen, Genis Torrellas</span><span data-lang="fr">Interprètes : Jade Moulin-Nexon, Justine Cuenot, Joan Nguyen, Genis Torrellas</span><span data-lang="zh">演员：Jade Moulin-Nexon, Justine Cuenot, Joan Nguyen, Genis Torrellas</span></p>
           </div>
           <div class="work-desc">
             <p data-lang="en" class="show">Words that rise to the chest remain stuck in the throat. Red and black settle on white fabric and form an immense flag: words leave meaning to become weight. The chant tears the air while the flag slowly crosses the crowd. Silences turn into cries, one by one.</p>
             <p data-lang="fr">Ces paroles qui montent à la poitrine restent coincées dans la gorge. Le rouge et le noir se déposent sur le tissu blanc et composent un immense drapeau : les mots quittent le sens pour devenir du poids. Le chant déchire l’air, le drapeau traverse lentement la foule. Les silences se transforment en cris, un à un.</p>
             <p data-lang="zh">涌上胸口的话语卡在喉咙里。红与黑落在白布上，组成巨大旗帜：词语离开意义，变成重量。歌唱撕裂空气，旗帜缓慢穿过人群。沉默一个接一个化作呐喊。</p>
           </div>
-          <div class="work-gallery">
-            <img src="images/aphasie-1.jpg" alt="" />
-            <img src="images/aphasie-2.jpg" alt="" />
-            <img src="images/aphasie-3.jpg" alt="" />
+          <div class="work-hero-img">
+            <img src="images/aphasie-hero.jpg" alt="" />
+          </div>
+          <div class="video-embed">
+            <iframe src="" title="Mon Aphasie video 1" allowfullscreen></iframe>
+          </div>
+          <div class="video-row">
+            <div class="video-embed half"><iframe src="" title="Mon Aphasie video 2" allowfullscreen></iframe></div>
+            <div class="video-embed half"><iframe src="" title="Mon Aphasie video 3" allowfullscreen></iframe></div>
+          </div>
+          <div class="gallery-row-4">
+            <img src="images/aphasie-v1.jpg" alt="" />
+            <img src="images/aphasie-v2.jpg" alt="" />
+            <img src="images/aphasie-v3.jpg" alt="" />
+            <img src="images/aphasie-v4.jpg" alt="" />
           </div>
         </article>
 
         <article class="work-detail" id="work-o">
           <h2 class="work-title">O</h2>
-          <p class="work-year">2025 · Antre Peaux, Bourges</p>
+          <p class="work-year">2025 · 8′ · Antre Peaux, Bourges</p>
           <div class="work-info">
-            <p><span data-lang="en" class="show">Performance</span><span data-lang="fr">Performance</span><span data-lang="zh">表演</span></p>
+            <p><span data-lang="en" class="show">Performance · projection, mirror, paper mask, white rose</span><span data-lang="fr">Performance · projection, miroir, masque de papier, rose blanche</span><span data-lang="zh">表演 · 投影、镜子、纸面具、白玫瑰</span></p>
           </div>
           <div class="work-desc">
-            <p data-lang="en" class="show">Short description of the performance O. Add details, collaborators and documentation as you wish.</p>
-            <p data-lang="fr">Courte description de la performance O.</p>
-            <p data-lang="zh">表演《O》的简短介绍。可补充细节、合作者与记录材料。</p>
+            <p data-lang="en" class="show">An inner crossing: from the outside toward a return to the self. Inspired by Guān Zǐzài, the performance turns tension into presence, on an original techno track. Mirrors, video, mask: where is the limit, and can one cross it?</p>
+            <p data-lang="fr">Une traversée intérieure : du dehors vers un retour à soi. Inspirée par Guān Zǐzài, la performance transforme la tension en présence, sur une techno originale. Miroirs, vidéo, masque : où est la limite, et peut-on la franchir ?</p>
+            <p data-lang="zh">一次内在穿越：从外部回到自身。受观自在启发，表演在原创 techno 之上将张力转化为在场。镜子、影像、面具：边界在哪里，能否跨越？</p>
           </div>
           <div class="work-gallery">
             <img src="images/o-1.jpg" alt="" />
@@ -707,14 +863,14 @@
 
         <article class="work-detail" id="work-autotune">
           <h2 class="work-title">Autotune</h2>
-          <p class="work-year">2025 · Group concert · ENSA Bourges</p>
+          <p class="work-year">2025 · Journée du Son · ENSA Bourges</p>
           <div class="work-info">
-            <p><span data-lang="en" class="show">Group concert / performance</span><span data-lang="fr">Concert de groupe / performance</span><span data-lang="zh">团体音乐会 / 表演</span></p>
+            <p><span data-lang="en" class="show">Collective performance · bass &amp; voice (Tan Zeyingzi) · collective improvisation</span><span data-lang="fr">Performance collective · basse &amp; chant (Tan Zeyingzi) · improvisation collective</span><span data-lang="zh">集体表演 · 贝斯与人声（谭泽英子）· 集体即兴</span></p>
           </div>
           <div class="work-desc">
-            <p data-lang="en" class="show">Short description of Autotune. Add photos and video documentation.</p>
-            <p data-lang="fr">Courte description d’Autotune.</p>
-            <p data-lang="zh">《Autotune》的简短介绍。可添加照片与视频记录。</p>
+            <p data-lang="en" class="show">Collective performance for the Journée du Son at ENSA Bourges. Tan Zeyingzi on bass and voice; the whole group improvises.</p>
+            <p data-lang="fr">Performance collective pour la Journée du Son à l’ENSA Bourges. Tan Zeyingzi à la basse et au chant ; tout le monde en improvisation.</p>
+            <p data-lang="zh">ENSA Bourges「声音日」集体表演。谭泽英子负责贝斯与人声，全员即兴。</p>
           </div>
           <div class="work-gallery">
             <img src="images/autotune-1.jpg" alt="" />
@@ -918,21 +1074,6 @@
     <section id="bio" class="section">
       <p class="bio-name">TAN Zeyingzi</p>
       <p class="bio-meta">b. 1996, Guiyang, China<br />Lives and works in Bourges, France</p>
-
-      <div class="bio-block">
-        <h2><span data-lang="en" class="show">Note of intention</span><span data-lang="fr">Note d’intention</span><span data-lang="zh">创作自述</span></h2>
-        <div class="note-text">
-          <p data-lang="en" class="show">My work explores the zones of friction between sculptural costume, sound performance and image. Through a multidisciplinary approach, I am less interested in traditional narration than in the creation of perceptual experiences in which the spectator is immersed in a physical and emotional environment.</p>
-          <p data-lang="en" class="show">In my textile research, the garment acts as a second skin or a material constraint: it sculpts the gesture, slows the movement and transforms the presence of the body in space. At the same time, my live electronic compositions and visual installations work on curves of energy, rhythm and the contrast between formal mastery and organic chaos.</p>
-          <p data-lang="en" class="show">Whether costume creation, video or stage photography, my practice rests on the direct experimentation of materials and the search for a raw sensorial accuracy. My work consists in building worlds that the spectator can enter, feel and experiment other ways of inhabiting the real.</p>
-          <p data-lang="fr">Mon travail explore les zones de friction entre le costume sculptural, la performance sonore et l’image. À travers une approche pluridisciplinaire, je m’intéresse moins à la narration traditionnelle qu’à la création d’expériences perceptives où le spectateur est immergé dans un environnement physique et émotionnel.</p>
-          <p data-lang="fr">Dans ma recherche textile, le vêtement agit comme une seconde peau ou une contrainte matérielle : il sculpte le geste, ralentit le mouvement et transforme la présence du corps dans l’espace. Parallèlement, mes compositions électroniques live et mes installations visuelles travaillent sur les courbes d’énergie, le rythme et le contraste entre maîtrise formelle et chaos organique.</p>
-          <p data-lang="fr">Qu’il s’agisse de création de costumes, de réalisation vidéo ou de photographie de plateau, ma démarche repose sur l’expérimentation directe des matériaux et la recherche d’une justesse sensorielle brute. Mon travail consiste à construire des mondes dans lesquels le spectateur peut entrer, ressentir et expérimenter d’autres manières d’habiter le réel.</p>
-          <p data-lang="zh">我的创作探索雕塑服装、声音表演与图像之间的摩擦地带。通过跨学科方法，我更关注的不是传统叙事，而是创造感知体验，让观众沉浸在物理与情感的环境中。</p>
-          <p data-lang="zh">在纺织研究中，服装如第二层皮肤或物质约束：它雕塑姿态、放缓动作，改变身体在空间中的存在。同时，我的现场电子作曲与视觉装置围绕能量曲线、节奏，以及形式掌控与有机混沌之间的对比展开。</p>
-          <p data-lang="zh">无论是服装创作、影像还是舞台摄影，我的实践都建立在对材料的直接实验与对原始感官准确性的追求之上。我的工作是构建世界，让观众可以进入其中，感受并体验另一种栖居于真实的方式。</p>
-        </div>
-      </div>
 
       <div class="bio-block">
         <h2><span data-lang="en" class="show">Education</span><span data-lang="fr">Formation</span><span data-lang="zh">教育</span></h2>
